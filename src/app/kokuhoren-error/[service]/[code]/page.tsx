@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { LedgerNote } from "@/components/ledger-note";
+import { TermNote } from "@/components/term-note";
 import {
   BASE_URL,
   HUB_PATH,
@@ -109,6 +110,7 @@ export default async function KokuhorenErrorPage({ params }: Props) {
         </section>
 
         <LedgerNote pageKey={`${svc}/${entry.key}`} />
+        <TermNote pageKey={`${svc}/${entry.key}`} />
 
         {entry.cause ? (
           <section className="space-y-3">
