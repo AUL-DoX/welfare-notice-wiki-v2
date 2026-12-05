@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { LedgerNote } from "@/components/ledger-note";
 import {
   BASE_URL,
   HUB_PATH,
@@ -106,6 +107,8 @@ export default async function KokuhorenErrorPage({ params }: Props) {
             {SERVICE_FULL_LABEL[svc]}の国保連請求で、エラーコード{entry.code}は「{entry.title}」と表示されるエラーです。
           </p>
         </section>
+
+        <LedgerNote pageKey={`${svc}/${entry.key}`} />
 
         {entry.cause ? (
           <section className="space-y-3">
