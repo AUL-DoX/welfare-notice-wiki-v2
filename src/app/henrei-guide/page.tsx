@@ -163,6 +163,45 @@ export default function HenreiGuidePage() {
         </section>
 
         <section className="space-y-3">
+          <h2 className={h2Class}>エラー表示でよく出る言葉</h2>
+          <dl className="space-y-4">
+            <div>
+              <dt className="font-semibold text-stone-900">受給者台帳</dt>
+              <dd className={pClass}>市町村（保険者）が作成し、国保連合会に登録している利用者の情報です。事業所の手元にはありません。</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-stone-900">事業所台帳</dt>
+              <dd className={pClass}>国保連合会に登録されている、事業所の情報です。請求の内容と食い違うと、エラーになることがあります。</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-stone-900">請求明細書</dt>
+              <dd className={pClass}>事業所が、利用者ごとに提供したサービスと費用を記載して請求する書類です。介護では、認定区分やサービスの種類によって様式が異なります。</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-stone-900">再請求</dt>
+              <dd className={pClass}>返戻になった請求を修正して、あらためて請求することです。</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-stone-900">返戻</dt>
+              <dd className={pClass}>国保連で審査した結果、請求の内容に誤りなどがあり、支払われずに事業所へ戻されることです。</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-stone-900">保険者番号</dt>
+              <dd className={pClass}>介護保険で、保険者（市町村）を表す番号です。介護保険被保険者証に記載されています。</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-stone-900">給付管理票</dt>
+              <dd className={pClass}>居宅介護支援事業所（ケアマネジャー）が作成し、国保連に提出する、利用者ごとのサービス利用の一覧です。事業所の請求明細書と照合されます。</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-stone-900">上限額管理結果票</dt>
+              <dd className={pClass}>障がい福祉で、利用者負担の上限額を管理する事業所が、関係する事業所の利用額をまとめて作る票です。</dd>
+            </div>
+          </dl>
+          <p className="text-sm text-stone-600">当サイトによる簡単な説明です。詳しくは、国保連・保険者の資料をご確認ください。</p>
+        </section>
+
+        <section className="space-y-3">
           <h2 className={h2Class}>よくある質問</h2>
           <dl className="space-y-4">
             <div>
