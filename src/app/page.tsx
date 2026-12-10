@@ -409,16 +409,16 @@ export default async function Home({ searchParams }: HomeProps) {
                   </p>
                   <div className="mt-3 flex flex-col gap-2">
                     <Link
-                      href="/forms/sapporo/shogai"
-                      className="rounded-full border border-orange-300 bg-white px-4 py-2 text-center text-sm font-semibold text-orange-900 transition hover:bg-orange-100"
-                    >
-                      障がい福祉の様式
-                    </Link>
-                    <Link
                       href="/forms/sapporo/kaigo"
                       className="rounded-full border border-sky-300 bg-white px-4 py-2 text-center text-sm font-semibold text-sky-900 transition hover:bg-sky-50"
                     >
                       介護の様式
+                    </Link>
+                    <Link
+                      href="/forms/sapporo/shogai"
+                      className="rounded-full border border-orange-300 bg-white px-4 py-2 text-center text-sm font-semibold text-orange-900 transition hover:bg-orange-100"
+                    >
+                      障がい福祉の様式
                     </Link>
                   </div>
                 </div>

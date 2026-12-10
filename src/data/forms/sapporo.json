@@ -3,6 +3,473 @@
  "confirmed": "2026-12-10",
  "fields": [
   {
+   "slug": "kaigo",
+   "name": "介護",
+   "dept": "札幌市 保健福祉局 高齢保健福祉部 介護保険課 事業指導担当（011-211-2972）",
+   "services": [
+    {
+     "slug": "kyotaku",
+     "name": "居宅介護支援（ケアマネ事業所）",
+     "intro": "居宅介護支援（介護予防支援を含む）の事業所向けです。総合事業（第1号事業）の届出は別の手続きです。札幌市は、居宅介護支援の新規指定を「地域密着型サービス」のページで案内しています。",
+     "sections": [
+      {
+       "id": "route",
+       "title": "提出方法の整理",
+       "scene": "どこから出すか（2つのシステムがあります）",
+       "source": "https://www.city.sapporo.jp/s037/200958.html",
+       "note": "加算などの体制届と特定事業所集中減算は、札幌市の「スマート申請」。指定申請（新規）・変更届・更新・廃止/休止は、郵送か、厚生労働省の「電子申請届出システム」（GビズIDが必要。スマート申請とは別のシステム）です。",
+       "items": [
+        {
+         "name": "電子申請届出システム（厚生労働省）",
+         "format": "Webフォーム",
+         "url": "https://www.kaigokensaku.mhlw.go.jp/shinsei/",
+         "memo": "新規指定は令和7年1月1日以降の指定から電子申請可"
+        },
+        {
+         "name": "電子申請届出システムによる届出方法（札幌市）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/200958.html",
+         "memo": "ログイン方法など"
+        },
+        {
+         "name": "電子申請届出システム 操作ガイド",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8516/denshishinseigaido_1.pdf",
+         "memo": ""
+        },
+        {
+         "name": "電子申請届出システムにおけるGビズIDの運用について",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8516/denshishinseigaidozi-bizu_1.pdf",
+         "memo": ""
+        },
+        {
+         "name": "加算等に係る体制届の提出（スマート申請）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/193585.html",
+         "memo": "加算の届出はこちら（原則）"
+        }
+       ]
+      },
+      {
+       "id": "new",
+       "title": "新規指定（開始）",
+       "scene": "居宅介護支援事業所を新しく始めるとき",
+       "source": "https://www.city.sapporo.jp/s037/8516.html",
+       "note": "居宅介護支援の新規指定は、「居宅サービス」ではなく「地域密着型サービス」のページにあります。指定は毎月1日付けです。事前協議は、スマート申請のみ受け付けています（市のページより）。",
+       "items": [
+        {
+         "name": "地域密着型サービスの新規指定について（居宅介護支援もこちら）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/8516.html",
+         "memo": "案内ページ"
+        },
+        {
+         "name": "指定申請事前協議（スマート申請のみ）",
+         "format": "Webフォーム",
+         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure/7668406354294031784",
+         "memo": "協議の完了をもって受付"
+        },
+        {
+         "name": "指定手続手引書①",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8516/timitsu1127.pdf",
+         "memo": "サービス種別ごとに必要書類が記載"
+        },
+        {
+         "name": "指定手続手引書②",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8516/timitu2_1.pdf",
+         "memo": ""
+        },
+        {
+         "name": "厚生労働省：指定申請等のウェブ入力・電子申請、文書標準化",
+         "format": "HTML",
+         "url": "https://www.mhlw.go.jp/stf/kaigo-shinsei.html",
+         "memo": "国の標準様式の入手先"
+        },
+        {
+         "name": "参考様式1 法人の代表者の経歴等",
+         "format": "Word",
+         "url": "https://www.city.sapporo.jp/documents/8516/4sanko1_1.doc",
+         "memo": "添付書類4"
+        },
+        {
+         "name": "標準様式6 誓約書及び役員の氏名等",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8516/2-3_youshiki6_orignal_1.xlsx",
+         "memo": "添付書類15（居宅介護支援を含む）"
+        },
+        {
+         "name": "参考様式4 事業所一覧",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8516/23sanko4_1.xlsx",
+         "memo": "添付書類23"
+        },
+        {
+         "name": "手数料免除申請書",
+         "format": "Word",
+         "url": "https://www.city.sapporo.jp/documents/8516/25tesuryoumenjo_1.docx",
+         "memo": "添付書類25"
+        },
+        {
+         "name": "手数料の納付",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/63036.html",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "attach",
+       "title": "添付書類の様式（変更届・更新で共通）",
+       "scene": "付表や勤務形態一覧表など",
+       "source": "https://www.city.sapporo.jp/s037/8518.html",
+       "note": "市の変更届ページは、添付様式を指定更新申請のページからダウンロードするよう案内しています。介護予防支援の指定も受けている場合は、介護予防支援用もご確認ください。",
+       "items": [
+        {
+         "name": "付表第二号（十一）居宅介護支援",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-11_huhyo_kyotaku.pdf",
+         "memo": ""
+        },
+        {
+         "name": "付表第二号（一）〜（十二）まとめ版（シート構成）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-1_huhyo_1_12.xlsx",
+         "memo": "必要な付表のシートを使う"
+        },
+        {
+         "name": "勤務形態一覧表（標準様式1）居宅介護支援",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki1_11_.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "当該事業所に勤務する介護支援専門員一覧（標準様式7）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki7_.xlsx",
+         "memo": "添付書類22"
+        },
+        {
+         "name": "事業所の管理者の経歴等（標準様式2）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki2_.xlsx",
+         "memo": "添付書類5"
+        },
+        {
+         "name": "事業所の平面図（標準様式3）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki3__1.xlsx",
+         "memo": "添付書類7"
+        },
+        {
+         "name": "設備・備品等一覧表（標準様式4）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki4_.xlsx",
+         "memo": "添付書類8"
+        },
+        {
+         "name": "併設する施設等の概要（参考様式15）",
+         "format": "Word",
+         "url": "https://www.city.sapporo.jp/documents/8518/sankouyoushiki15.doc",
+         "memo": "添付書類11"
+        },
+        {
+         "name": "利用者からの苦情を処理するために講ずる措置の概要（標準様式5）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki5_.xlsx",
+         "memo": "添付書類13"
+        },
+        {
+         "name": "誓約書（標準様式6）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki6_orignal_ver2.xlsx",
+         "memo": "添付書類21"
+        },
+        {
+         "name": "付表第二号（十二）介護予防支援",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-12_huhyo_yoboshien.pdf",
+         "memo": "介護予防支援の指定も受ける場合"
+        },
+        {
+         "name": "勤務形態一覧表（標準様式1）介護予防支援",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki1_11__2.xlsx",
+         "memo": "介護予防支援の指定も受ける場合"
+        }
+       ]
+      },
+      {
+       "id": "change",
+       "title": "変更",
+       "scene": "所在地・管理者・運営規程などが変わったとき",
+       "source": "https://www.city.sapporo.jp/s037/8514.html",
+       "note": "変更があった日から10日以内に提出します（市のページより）。事前協議が必要な変更は、変更届出一覧表で確認します。",
+       "items": [
+        {
+         "name": "変更届（地域密着型サービス・居宅介護支援・介護予防支援）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/8514.html",
+         "memo": "案内ページ"
+        },
+        {
+         "name": "変更届出書（別紙様式第二号（四））",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8514/bessi2-4_henko.xlsx",
+         "memo": "居宅介護支援専用の様式はなく、地域密着型と共通"
+        },
+        {
+         "name": "変更届出一覧表（必要な添付書類の確認）",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8514/henko_ichiran_chimitsu.pdf",
+         "memo": ""
+        },
+        {
+         "name": "事前協議の申込み",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/206671.html",
+         "memo": "要否は変更届出一覧表で確認"
+        }
+       ]
+      },
+      {
+       "id": "kasan",
+       "title": "加算・体制届",
+       "scene": "加算の算定を始める・変える・やめるとき",
+       "source": "https://www.city.sapporo.jp/s037/95114.html",
+       "note": "毎月15日以前の届出は翌月から、16日以降は翌々月から算定できます（市のページより）。加算の要件を満たさなくなったときは、速やかに取下げの届出をします。",
+       "items": [
+        {
+         "name": "加算（減算）の届出【地域密着型サービス・居宅介護支援・介護予防支援】",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/95114.html",
+         "memo": "案内ページ"
+        },
+        {
+         "name": "介護給付費算定に係る体制等に関する届出書（別紙3-2）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/95114/bessi3-2_1.xlsx",
+         "memo": "必須書類"
+        },
+        {
+         "name": "体制等状況一覧表（別紙1-1）居宅介護支援",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/95114/besshi1-1.xlsx",
+         "memo": "必須書類"
+        },
+        {
+         "name": "体制等状況一覧表（別紙1-2（予防））介護予防支援",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/95114/besshi1-2.xlsx",
+         "memo": "介護予防支援の指定も受ける場合"
+        },
+        {
+         "name": "特定事業所加算(Ⅰ)〜(Ⅲ)・医療介護連携加算・ターミナルケアマネジメント加算の届出書（別紙36）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/95114/bessi36_2.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "特定事業所加算(A)の届出書（別紙36-2）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/95114/bessi36-2_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式7（特定事業所加算の届出に添付）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/95114/1-3_youshiki7_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "居宅介護支援：必要な添付書類の一覧",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/95114/kyotakukaigosien_202504_1.pdf",
+         "memo": ""
+        },
+        {
+         "name": "介護予防支援：必要な添付書類の一覧",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/95114/kaigoyoboshien_202504_1.pdf",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "shuchu",
+       "title": "特定事業所集中減算（年2回）",
+       "scene": "前期・後期の判定結果を届け出るとき",
+       "source": "https://www.city.sapporo.jp/s037/57675.html",
+       "note": "すべての居宅介護支援事業所が、「正当な理由」の有無にかかわらず、スマート申請で審査シートを提出します。郵送とメールは受け付けていません。令和8年度の提出期限は前期9月15日、後期3月15日と記載されています。入口のURLは年度・期ごとに変わるため、案内ページから入ってください。",
+       "items": [
+        {
+         "name": "居宅介護支援事業所における特定事業所集中減算の取扱いについて",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/57675.html",
+         "memo": "案内ページ。提出はここから"
+        },
+        {
+         "name": "審査シート（令和8年度前期用）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/57675/shinsa-sheet-r8zenki.xlsx",
+         "memo": "後期は案内ページの最新版を使う"
+        },
+        {
+         "name": "「正当な理由」について（鏡）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/57675/seitonariyuu.xlsx",
+         "memo": "正当な理由を提出するとき必須"
+        },
+        {
+         "name": "様式1 申立書",
+         "format": "Word",
+         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki1.doc",
+         "memo": ""
+        },
+        {
+         "name": "様式2 居宅サービス事業所の選択に関する確認書",
+         "format": "Word",
+         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki2.doc",
+         "memo": ""
+        },
+        {
+         "name": "様式3 居宅介護支援事業所の選択に関する確認書",
+         "format": "Word",
+         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki3.doc",
+         "memo": ""
+        },
+        {
+         "name": "様式4 紹介した事業所を運営する法人との関係についての誓約書",
+         "format": "Word",
+         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki4.doc",
+         "memo": ""
+        },
+        {
+         "name": "スマート申請の手順書",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/57675/shinseigamen.pdf",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "renew",
+       "title": "更新",
+       "scene": "指定の有効期間が切れる前に",
+       "source": "https://www.city.sapporo.jp/s037/8518.html",
+       "note": "指定有効期間満了月の前々月中に、申請書と必要書類を提出します。手数料は1件につき10,000円です（市の指定更新の手引きより）。",
+       "items": [
+        {
+         "name": "指定更新申請（地域密着型サービス・居宅介護支援・介護予防支援）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/8518.html",
+         "memo": "案内ページ"
+        },
+        {
+         "name": "指定更新の手引き",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8518/02_tebiki_shiteikoshin_chimitsu_sien_1.pdf",
+         "memo": ""
+        },
+        {
+         "name": "指定更新申請書（別紙様式第二号（二））",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/2-2_shiteikoshin_chimitsu.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "添付書類一覧表・連絡先",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/tenpusyoruiichiran_2025.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "登記情報提供サービスの利用方法",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/8518/bessi1_toki.pdf",
+         "memo": "登記事項証明書の取り方"
+        },
+        {
+         "name": "指定更新をしない旨の申出書（更新様式1）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/koushinyoushiki1.xls",
+         "memo": ""
+        },
+        {
+         "name": "指定更新取下書（更新様式2）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/8518/koushinyoushiki2.xls",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "stop",
+       "title": "廃止・休止・再開",
+       "scene": "事業をやめる・休む・再開するとき",
+       "source": "https://www.city.sapporo.jp/s037/94978.html",
+       "note": "廃止・休止は、その日の1か月前までに提出します。再開は、再開後10日以内です。届出の前に、必ず札幌市と事前協議をします（市のページより）。",
+       "items": [
+        {
+         "name": "廃止・休止・再開の届出（地域密着型サービス・居宅介護支援・介護予防支援）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/94978.html",
+         "memo": "案内ページ"
+        },
+        {
+         "name": "廃止・休止届出書（別紙様式第二号（三））",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/94978/2-3_haisi_kyushi_chimitsu.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "再開届出書（別紙様式第二号（五））",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/94978/2-5_saikai_chimitsu.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "事前協議の申込み",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/206671.html",
+         "memo": "届出の前に必須"
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "title": "その他",
+       "scene": "",
+       "source": "https://www.city.sapporo.jp/s037/8518.html",
+       "note": "",
+       "items": [
+        {
+         "name": "令和8年度 介護サービス事業者集団指導資料 居宅介護支援・介護予防支援",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/237845/r08_kyotaku_yobo_1_1.pdf",
+         "memo": "運営基準と指導事例"
+        },
+        {
+         "name": "令和8年度 集団指導資料（居宅介護支援・介護予防支援）報酬編",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/237845/r08_kyotaku_yobo_2_1.pdf",
+         "memo": "報酬の算定・減算"
+        },
+        {
+         "name": "指定介護予防支援委託の届出書（別紙様式第二号（七））",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s037/203188.html",
+         "memo": "介護予防支援の一部委託の届出。誰が提出するかは要確認"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "shogai",
    "name": "障がい福祉",
    "dept": "札幌市 保健福祉局 障がい保健福祉部 障がい福祉課（011-211-2938）",
@@ -2077,473 +2544,6 @@
          "format": "HTML",
          "url": "https://www.city.sapporo.jp/s038/183789.html",
          "memo": "質問票もスマート申請から"
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "kaigo",
-   "name": "介護",
-   "dept": "札幌市 保健福祉局 高齢保健福祉部 介護保険課 事業指導担当（011-211-2972）",
-   "services": [
-    {
-     "slug": "kyotaku",
-     "name": "居宅介護支援（ケアマネ事業所）",
-     "intro": "居宅介護支援（介護予防支援を含む）の事業所向けです。総合事業（第1号事業）の届出は別の手続きです。札幌市は、居宅介護支援の新規指定を「地域密着型サービス」のページで案内しています。",
-     "sections": [
-      {
-       "id": "route",
-       "title": "提出方法の整理",
-       "scene": "どこから出すか（2つのシステムがあります）",
-       "source": "https://www.city.sapporo.jp/s037/200958.html",
-       "note": "加算などの体制届と特定事業所集中減算は、札幌市の「スマート申請」。指定申請（新規）・変更届・更新・廃止/休止は、郵送か、厚生労働省の「電子申請届出システム」（GビズIDが必要。スマート申請とは別のシステム）です。",
-       "items": [
-        {
-         "name": "電子申請届出システム（厚生労働省）",
-         "format": "Webフォーム",
-         "url": "https://www.kaigokensaku.mhlw.go.jp/shinsei/",
-         "memo": "新規指定は令和7年1月1日以降の指定から電子申請可"
-        },
-        {
-         "name": "電子申請届出システムによる届出方法（札幌市）",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/200958.html",
-         "memo": "ログイン方法など"
-        },
-        {
-         "name": "電子申請届出システム 操作ガイド",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8516/denshishinseigaido_1.pdf",
-         "memo": ""
-        },
-        {
-         "name": "電子申請届出システムにおけるGビズIDの運用について",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8516/denshishinseigaidozi-bizu_1.pdf",
-         "memo": ""
-        },
-        {
-         "name": "加算等に係る体制届の提出（スマート申請）",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/193585.html",
-         "memo": "加算の届出はこちら（原則）"
-        }
-       ]
-      },
-      {
-       "id": "new",
-       "title": "新規指定（開始）",
-       "scene": "居宅介護支援事業所を新しく始めるとき",
-       "source": "https://www.city.sapporo.jp/s037/8516.html",
-       "note": "居宅介護支援の新規指定は、「居宅サービス」ではなく「地域密着型サービス」のページにあります。指定は毎月1日付けです。事前協議は、スマート申請のみ受け付けています（市のページより）。",
-       "items": [
-        {
-         "name": "地域密着型サービスの新規指定について（居宅介護支援もこちら）",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/8516.html",
-         "memo": "案内ページ"
-        },
-        {
-         "name": "指定申請事前協議（スマート申請のみ）",
-         "format": "Webフォーム",
-         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure/7668406354294031784",
-         "memo": "協議の完了をもって受付"
-        },
-        {
-         "name": "指定手続手引書①",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8516/timitsu1127.pdf",
-         "memo": "サービス種別ごとに必要書類が記載"
-        },
-        {
-         "name": "指定手続手引書②",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8516/timitu2_1.pdf",
-         "memo": ""
-        },
-        {
-         "name": "厚生労働省：指定申請等のウェブ入力・電子申請、文書標準化",
-         "format": "HTML",
-         "url": "https://www.mhlw.go.jp/stf/kaigo-shinsei.html",
-         "memo": "国の標準様式の入手先"
-        },
-        {
-         "name": "参考様式1 法人の代表者の経歴等",
-         "format": "Word",
-         "url": "https://www.city.sapporo.jp/documents/8516/4sanko1_1.doc",
-         "memo": "添付書類4"
-        },
-        {
-         "name": "標準様式6 誓約書及び役員の氏名等",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8516/2-3_youshiki6_orignal_1.xlsx",
-         "memo": "添付書類15（居宅介護支援を含む）"
-        },
-        {
-         "name": "参考様式4 事業所一覧",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8516/23sanko4_1.xlsx",
-         "memo": "添付書類23"
-        },
-        {
-         "name": "手数料免除申請書",
-         "format": "Word",
-         "url": "https://www.city.sapporo.jp/documents/8516/25tesuryoumenjo_1.docx",
-         "memo": "添付書類25"
-        },
-        {
-         "name": "手数料の納付",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/63036.html",
-         "memo": ""
-        }
-       ]
-      },
-      {
-       "id": "attach",
-       "title": "添付書類の様式（変更届・更新で共通）",
-       "scene": "付表や勤務形態一覧表など",
-       "source": "https://www.city.sapporo.jp/s037/8518.html",
-       "note": "市の変更届ページは、添付様式を指定更新申請のページからダウンロードするよう案内しています。介護予防支援の指定も受けている場合は、介護予防支援用もご確認ください。",
-       "items": [
-        {
-         "name": "付表第二号（十一）居宅介護支援",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-11_huhyo_kyotaku.pdf",
-         "memo": ""
-        },
-        {
-         "name": "付表第二号（一）〜（十二）まとめ版（シート構成）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-1_huhyo_1_12.xlsx",
-         "memo": "必要な付表のシートを使う"
-        },
-        {
-         "name": "勤務形態一覧表（標準様式1）居宅介護支援",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki1_11_.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "当該事業所に勤務する介護支援専門員一覧（標準様式7）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki7_.xlsx",
-         "memo": "添付書類22"
-        },
-        {
-         "name": "事業所の管理者の経歴等（標準様式2）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki2_.xlsx",
-         "memo": "添付書類5"
-        },
-        {
-         "name": "事業所の平面図（標準様式3）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki3__1.xlsx",
-         "memo": "添付書類7"
-        },
-        {
-         "name": "設備・備品等一覧表（標準様式4）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki4_.xlsx",
-         "memo": "添付書類8"
-        },
-        {
-         "name": "併設する施設等の概要（参考様式15）",
-         "format": "Word",
-         "url": "https://www.city.sapporo.jp/documents/8518/sankouyoushiki15.doc",
-         "memo": "添付書類11"
-        },
-        {
-         "name": "利用者からの苦情を処理するために講ずる措置の概要（標準様式5）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki5_.xlsx",
-         "memo": "添付書類13"
-        },
-        {
-         "name": "誓約書（標準様式6）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki6_orignal_ver2.xlsx",
-         "memo": "添付書類21"
-        },
-        {
-         "name": "付表第二号（十二）介護予防支援",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-12_huhyo_yoboshien.pdf",
-         "memo": "介護予防支援の指定も受ける場合"
-        },
-        {
-         "name": "勤務形態一覧表（標準様式1）介護予防支援",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-3_youshiki1_11__2.xlsx",
-         "memo": "介護予防支援の指定も受ける場合"
-        }
-       ]
-      },
-      {
-       "id": "change",
-       "title": "変更",
-       "scene": "所在地・管理者・運営規程などが変わったとき",
-       "source": "https://www.city.sapporo.jp/s037/8514.html",
-       "note": "変更があった日から10日以内に提出します（市のページより）。事前協議が必要な変更は、変更届出一覧表で確認します。",
-       "items": [
-        {
-         "name": "変更届（地域密着型サービス・居宅介護支援・介護予防支援）",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/8514.html",
-         "memo": "案内ページ"
-        },
-        {
-         "name": "変更届出書（別紙様式第二号（四））",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8514/bessi2-4_henko.xlsx",
-         "memo": "居宅介護支援専用の様式はなく、地域密着型と共通"
-        },
-        {
-         "name": "変更届出一覧表（必要な添付書類の確認）",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8514/henko_ichiran_chimitsu.pdf",
-         "memo": ""
-        },
-        {
-         "name": "事前協議の申込み",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/206671.html",
-         "memo": "要否は変更届出一覧表で確認"
-        }
-       ]
-      },
-      {
-       "id": "kasan",
-       "title": "加算・体制届",
-       "scene": "加算の算定を始める・変える・やめるとき",
-       "source": "https://www.city.sapporo.jp/s037/95114.html",
-       "note": "毎月15日以前の届出は翌月から、16日以降は翌々月から算定できます（市のページより）。加算の要件を満たさなくなったときは、速やかに取下げの届出をします。",
-       "items": [
-        {
-         "name": "加算（減算）の届出【地域密着型サービス・居宅介護支援・介護予防支援】",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/95114.html",
-         "memo": "案内ページ"
-        },
-        {
-         "name": "介護給付費算定に係る体制等に関する届出書（別紙3-2）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/95114/bessi3-2_1.xlsx",
-         "memo": "必須書類"
-        },
-        {
-         "name": "体制等状況一覧表（別紙1-1）居宅介護支援",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/95114/besshi1-1.xlsx",
-         "memo": "必須書類"
-        },
-        {
-         "name": "体制等状況一覧表（別紙1-2（予防））介護予防支援",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/95114/besshi1-2.xlsx",
-         "memo": "介護予防支援の指定も受ける場合"
-        },
-        {
-         "name": "特定事業所加算(Ⅰ)〜(Ⅲ)・医療介護連携加算・ターミナルケアマネジメント加算の届出書（別紙36）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/95114/bessi36_2.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "特定事業所加算(A)の届出書（別紙36-2）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/95114/bessi36-2_1.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "標準様式7（特定事業所加算の届出に添付）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/95114/1-3_youshiki7_1.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "居宅介護支援：必要な添付書類の一覧",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/95114/kyotakukaigosien_202504_1.pdf",
-         "memo": ""
-        },
-        {
-         "name": "介護予防支援：必要な添付書類の一覧",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/95114/kaigoyoboshien_202504_1.pdf",
-         "memo": ""
-        }
-       ]
-      },
-      {
-       "id": "shuchu",
-       "title": "特定事業所集中減算（年2回）",
-       "scene": "前期・後期の判定結果を届け出るとき",
-       "source": "https://www.city.sapporo.jp/s037/57675.html",
-       "note": "すべての居宅介護支援事業所が、「正当な理由」の有無にかかわらず、スマート申請で審査シートを提出します。郵送とメールは受け付けていません。令和8年度の提出期限は前期9月15日、後期3月15日と記載されています。入口のURLは年度・期ごとに変わるため、案内ページから入ってください。",
-       "items": [
-        {
-         "name": "居宅介護支援事業所における特定事業所集中減算の取扱いについて",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/57675.html",
-         "memo": "案内ページ。提出はここから"
-        },
-        {
-         "name": "審査シート（令和8年度前期用）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/57675/shinsa-sheet-r8zenki.xlsx",
-         "memo": "後期は案内ページの最新版を使う"
-        },
-        {
-         "name": "「正当な理由」について（鏡）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/57675/seitonariyuu.xlsx",
-         "memo": "正当な理由を提出するとき必須"
-        },
-        {
-         "name": "様式1 申立書",
-         "format": "Word",
-         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki1.doc",
-         "memo": ""
-        },
-        {
-         "name": "様式2 居宅サービス事業所の選択に関する確認書",
-         "format": "Word",
-         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki2.doc",
-         "memo": ""
-        },
-        {
-         "name": "様式3 居宅介護支援事業所の選択に関する確認書",
-         "format": "Word",
-         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki3.doc",
-         "memo": ""
-        },
-        {
-         "name": "様式4 紹介した事業所を運営する法人との関係についての誓約書",
-         "format": "Word",
-         "url": "https://www.city.sapporo.jp/documents/57675/2021youshiki4.doc",
-         "memo": ""
-        },
-        {
-         "name": "スマート申請の手順書",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/57675/shinseigamen.pdf",
-         "memo": ""
-        }
-       ]
-      },
-      {
-       "id": "renew",
-       "title": "更新",
-       "scene": "指定の有効期間が切れる前に",
-       "source": "https://www.city.sapporo.jp/s037/8518.html",
-       "note": "指定有効期間満了月の前々月中に、申請書と必要書類を提出します。手数料は1件につき10,000円です（市の指定更新の手引きより）。",
-       "items": [
-        {
-         "name": "指定更新申請（地域密着型サービス・居宅介護支援・介護予防支援）",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/8518.html",
-         "memo": "案内ページ"
-        },
-        {
-         "name": "指定更新の手引き",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8518/02_tebiki_shiteikoshin_chimitsu_sien_1.pdf",
-         "memo": ""
-        },
-        {
-         "name": "指定更新申請書（別紙様式第二号（二））",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/2-2_shiteikoshin_chimitsu.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "添付書類一覧表・連絡先",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/tenpusyoruiichiran_2025.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "登記情報提供サービスの利用方法",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/8518/bessi1_toki.pdf",
-         "memo": "登記事項証明書の取り方"
-        },
-        {
-         "name": "指定更新をしない旨の申出書（更新様式1）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/koushinyoushiki1.xls",
-         "memo": ""
-        },
-        {
-         "name": "指定更新取下書（更新様式2）",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/8518/koushinyoushiki2.xls",
-         "memo": ""
-        }
-       ]
-      },
-      {
-       "id": "stop",
-       "title": "廃止・休止・再開",
-       "scene": "事業をやめる・休む・再開するとき",
-       "source": "https://www.city.sapporo.jp/s037/94978.html",
-       "note": "廃止・休止は、その日の1か月前までに提出します。再開は、再開後10日以内です。届出の前に、必ず札幌市と事前協議をします（市のページより）。",
-       "items": [
-        {
-         "name": "廃止・休止・再開の届出（地域密着型サービス・居宅介護支援・介護予防支援）",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/94978.html",
-         "memo": "案内ページ"
-        },
-        {
-         "name": "廃止・休止届出書（別紙様式第二号（三））",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/94978/2-3_haisi_kyushi_chimitsu.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "再開届出書（別紙様式第二号（五））",
-         "format": "Excel",
-         "url": "https://www.city.sapporo.jp/documents/94978/2-5_saikai_chimitsu.xlsx",
-         "memo": ""
-        },
-        {
-         "name": "事前協議の申込み",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/206671.html",
-         "memo": "届出の前に必須"
-        }
-       ]
-      },
-      {
-       "id": "other",
-       "title": "その他",
-       "scene": "",
-       "source": "https://www.city.sapporo.jp/s037/8518.html",
-       "note": "",
-       "items": [
-        {
-         "name": "令和8年度 介護サービス事業者集団指導資料 居宅介護支援・介護予防支援",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/237845/r08_kyotaku_yobo_1_1.pdf",
-         "memo": "運営基準と指導事例"
-        },
-        {
-         "name": "令和8年度 集団指導資料（居宅介護支援・介護予防支援）報酬編",
-         "format": "PDF",
-         "url": "https://www.city.sapporo.jp/documents/237845/r08_kyotaku_yobo_2_1.pdf",
-         "memo": "報酬の算定・減算"
-        },
-        {
-         "name": "指定介護予防支援委託の届出書（別紙様式第二号（七））",
-         "format": "HTML",
-         "url": "https://www.city.sapporo.jp/s037/203188.html",
-         "memo": "介護予防支援の一部委託の届出。誰が提出するかは要確認"
         }
        ]
       }
