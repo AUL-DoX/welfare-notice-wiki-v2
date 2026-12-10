@@ -1,5 +1,6 @@
 import { getDocumentIndex } from "@/lib/documents";
 import { DOCUMENT_CATEGORY_LABELS, type DocumentCategory } from "@/lib/document-categories";
+import { formatConfirmed, formsPath, getMunicipalities } from "@/lib/forms";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,23 @@ export async function GET() {
   lines.push(`- [障がい福祉のエラーコード一覧](${BASE_URL}/kokuhoren-error/shogai)`);
   lines.push(`- [返戻・仮審査エラー、どうすればいい？](${BASE_URL}/henrei-guide)`);
   lines.push(`- [このサイトについて](${BASE_URL}/about)`);
+  lines.push("");
+
+  lines.push("## 事業所向け様式一覧");
+  lines.push("");
+  lines.push(
+    "指定申請・変更届・加算の体制届・更新・廃止などの様式を、自治体の公式ページへのリンクでサービス別・場面別に整理しています。福祉通知ウィキ独自の整理で、自治体の公式情報ではありません。障がい福祉と介護は所管課が違うため、入口を分けています。"
+  );
+  lines.push("");
+  for (const m of getMunicipalities()) {
+    lines.push(`- [${m.municipality}の様式一覧（分野選択）](${BASE_URL}${formsPath(m.slug)}): 最終確認日 ${formatConfirmed(m.confirmed)}`);
+    for (const f of m.fields) {
+      lines.push(`  - [${m.municipality}・${f.name}](${BASE_URL}${formsPath(m.slug, f.slug)}): 所管 ${f.dept}`);
+      for (const sv of f.services) {
+        lines.push(`    - [${sv.name}](${BASE_URL}${formsPath(m.slug, f.slug, sv.slug)})`);
+      }
+    }
+  }
   lines.push("");
 
   lines.push("## その他");

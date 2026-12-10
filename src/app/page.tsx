@@ -4,6 +4,7 @@ import { getDocumentIndex } from "@/lib/documents";
 import { DOCUMENT_CATEGORY_LABELS, type DocumentCategory } from "@/lib/document-categories";
 import { SourceFileLink } from "@/components/source-file-link";
 import { searchOtherTools } from "@/lib/cross-search";
+import { searchForms } from "@/lib/forms";
 import { JsonLd } from "@/components/json-ld";
 import { BASE_URL } from "@/lib/kokuhoren-errors";
 
@@ -66,6 +67,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   const { documents: matchedDocuments, sourceCount, failedDocuments } = await getDocumentIndex(query);
   const crossSearch = query ? searchOtherTools(query) : null;
+  const formsSearch = query ? searchForms(query) : null;
 
   const categoryCounts = matchedDocuments.reduce<Record<CategoryTab, number>>(
     (counts, doc) => {
@@ -203,6 +205,32 @@ export default async function Home({ searchParams }: HomeProps) {
                 </ul>
               </div>
             ) : null}
+          </section>
+        ) : null}
+
+        {formsSearch && formsSearch.total > 0 ? (
+          <section className="rounded-[1.5rem] border border-amber-200 bg-amber-50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-amber-950">
+                事業所向け様式一覧にも一致（{formsSearch.total}ページ）
+              </h2>
+              <Link
+                href="/forms/sapporo"
+                className="text-sm font-semibold text-amber-900 underline decoration-amber-300 underline-offset-4 hover:decoration-amber-900"
+              >
+                様式一覧へ →
+              </Link>
+            </div>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {formsSearch.items.map((match) => (
+                <li key={match.href} className="text-sm leading-6 text-stone-700">
+                  <Link href={match.href} className="underline decoration-stone-300 underline-offset-4 hover:text-amber-900">
+                    {match.label}
+                  </Link>
+                  {match.hits > 0 ? <span className="ml-2 text-xs text-stone-500">一致する様式 {match.hits}件</span> : null}
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
 
@@ -370,6 +398,27 @@ export default async function Home({ searchParams }: HomeProps) {
                       className="rounded-full border border-sky-300 bg-white px-4 py-2 text-center text-sm font-semibold text-sky-900 transition hover:bg-sky-50"
                     >
                       障がい福祉エラーコード検索
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="rounded-[1.35rem] border border-amber-200 bg-amber-50/60 p-4">
+                  <h3 className="text-lg font-semibold leading-7 text-amber-950">事業所向け様式一覧（札幌市）</h3>
+                  <p className="mt-2 text-sm leading-7 text-stone-700">
+                    指定申請・変更届・加算の体制届などの様式を、サービス別・場面別に札幌市の公式ページへのリンクで整理しました。
+                  </p>
+                  <div className="mt-3 flex flex-col gap-2">
+                    <Link
+                      href="/forms/sapporo/shogai"
+                      className="rounded-full border border-orange-300 bg-white px-4 py-2 text-center text-sm font-semibold text-orange-900 transition hover:bg-orange-100"
+                    >
+                      障がい福祉の様式
+                    </Link>
+                    <Link
+                      href="/forms/sapporo/kaigo"
+                      className="rounded-full border border-sky-300 bg-white px-4 py-2 text-center text-sm font-semibold text-sky-900 transition hover:bg-sky-50"
+                    >
+                      介護の様式
                     </Link>
                   </div>
                 </div>

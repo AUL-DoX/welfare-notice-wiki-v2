@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { href: "/kokuhoren-error", label: "国保連請求エラー検索" },
   { href: "/henrei-search", label: "返戻対応マニュアル検索" },
   { href: "/shogai-error-search", label: "障がい福祉エラーコード検索" },
-  { href: "/forms/sapporo/index.html", label: "様式一覧（札幌市）" },
+  { href: "/forms/sapporo", label: "様式一覧（札幌市）" },
 ];
 
 export function SiteHeader() {

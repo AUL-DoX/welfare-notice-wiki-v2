@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getDocumentIndex } from "@/lib/documents";
 import { errorPath, getErrors, servicePath } from "@/lib/kokuhoren-errors";
+import { formsPath, getMunicipalities } from "@/lib/forms";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +33,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: 0.6,
         })),
     ),
+  ];
+
+  // 事業所向け様式一覧（自治体 → 分野 → サービス）
+  const formsEntries: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/forms`, changeFrequency: "monthly" as const, priority: 0.6 },
+    ...getMunicipalities().flatMap((m) => [
+      { url: `${BASE_URL}${formsPath(m.slug)}`, lastModified: new Date(m.confirmed), changeFrequency: "monthly" as const, priority: 0.7 },
+      ...m.fields.flatMap((f) => [
+        { url: `${BASE_URL}${formsPath(m.slug, f.slug)}`, lastModified: new Date(m.confirmed), changeFrequency: "monthly" as const, priority: 0.7 },
+        ...f.services.map((sv) => ({
+          url: `${BASE_URL}${formsPath(m.slug, f.slug, sv.slug)}`,
+          lastModified: new Date(m.confirmed),
+          changeFrequency: "monthly" as const,
+          priority: 0.7,
+        })),
+      ]),
+    ]),
   ];
 
   return [
@@ -66,6 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     ...errorEntries,
+    ...formsEntries,
     ...docEntries,
   ];
 }
