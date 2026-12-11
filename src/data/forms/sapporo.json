@@ -8522,6 +8522,783 @@
        ]
       }
      ]
+    },
+    {
+     "slug": "keikaku-soudan",
+     "name": "計画相談支援（特定相談支援）",
+     "sections": [
+      {
+       "id": "new",
+       "title": "新規指定（開始）",
+       "scene": "新しく始めるとき",
+       "source": "https://www.city.sapporo.jp/s038/46442.html",
+       "note": "申請は、指定を受けたい月の前々月末営業日までに行う必要があります（市ページの注意事項）。",
+       "items": [
+        {
+         "name": "付表15（特定相談支援、障害児相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/1-15_1.xlsx",
+         "memo": "このサービスの付表"
+        },
+        {
+         "name": "勤務形態一覧表（一般、特定、障害児相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/4-20_1_1.xlsx",
+         "memo": "相談支援共通"
+        },
+        {
+         "name": "指定申請の手引き",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/122113.html",
+         "memo": "要件と手続きの説明。最初に読む"
+        },
+        {
+         "name": "新規指定申請に係る提出書類チェック表（全サービス）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/check_sinki_4_1.xlsx",
+         "memo": "必要書類の確認用"
+        },
+        {
+         "name": "指定申請書（別紙様式第一号）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01_sinki_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式1 主たる対象者を特定する理由等",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-01_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式2 苦情解決措置の概要",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-02_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式3 誓約書",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-03_1_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式1 平面図",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou1_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式2 経歴書（管理者）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou2-2_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式2 経歴書（相談支援専門員）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou2-3_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式6 実務経験証明書",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou6_1.xlsx",
+         "memo": "相談支援専門員などの実務経験用"
+        },
+        {
+         "name": "参考様式10 役員等名簿",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou10_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "様式第6号その1（体制等に関する届出書）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/yousiki6-1sya-nendototyu_1_1.xlsx",
+         "memo": "加算の届出も新規時に必要"
+        },
+        {
+         "name": "様式第6号その2（体制等状況一覧表）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/r8ichiran6-2_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "運営規程のひな型",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/188133.html",
+         "memo": ""
+        },
+        {
+         "name": "事業等開始届（障害福祉サービス、相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/kaishitodoke_sya_1.xlsx",
+         "memo": "新規申請時は必ず提出"
+        },
+        {
+         "name": "新規指定申請予約フォーム",
+         "format": "Webフォーム",
+         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure-alias/shogai-yoyaku/door",
+         "memo": "予約は3営業日前まで"
+        },
+        {
+         "name": "相談支援専門員等の兼務について",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/soudan_kenmu_1.xls",
+         "memo": "相談支援事業所の指定に係る書類"
+        }
+       ]
+      },
+      {
+       "id": "change",
+       "title": "変更",
+       "scene": "所在地・定員・管理者などが変わったとき",
+       "source": "https://www.city.sapporo.jp/s038/63139.html",
+       "note": "",
+       "items": [
+        {
+         "name": "変更届（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/63139.html",
+         "memo": "変更届の提出書類はここから"
+        },
+        {
+         "name": "変更届に係る提出書類 チェック表",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/47453/henko_check_sya.pdf",
+         "memo": "旧ページ掲載分。最新版かは案内ページで要確認"
+        }
+       ]
+      },
+      {
+       "id": "kasan",
+       "title": "加算・体制届",
+       "scene": "加算の算定を始める・変える・やめるとき",
+       "source": "https://www.city.sapporo.jp/s038/64645.html",
+       "note": "",
+       "items": [
+        {
+         "name": "【年度当初】体制届（地域移行支援、地域定着支援、計画相談支援、障害児相談支援）",
+         "format": "Webフォーム",
+         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure-alias/nendotousho-soudansientou/door",
+         "memo": "毎年4月。算定の有無に関係なく全事業所が提出"
+        },
+        {
+         "name": "【年度当初】提出書類チェック表",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/124322.html",
+         "memo": "全サービス共通のページ"
+        },
+        {
+         "name": "【年度当初】勤務体制・形態一覧表",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/124134.html",
+         "memo": "全サービス共通のページ"
+        },
+        {
+         "name": "加算の届出（年度当初）案内ページ",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/64645.html",
+         "memo": "令和8年度分は4/1〜4/15が受付期間でした"
+        },
+        {
+         "name": "加算の届出（年度の途中）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/46451.html",
+         "memo": "適用開始時期の例外あり"
+        },
+        {
+         "name": "【年度途中】体制届 提出書類チェック表（Excel）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/s038/145919.html",
+         "memo": "ページ内の「一般相談支援、特定相談支援、計画相談支援」を選ぶ"
+        },
+        {
+         "name": "福祉・介護職員等処遇改善加算に係る届出",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/157685.html",
+         "memo": "障害福祉は所定の計画書様式を使用"
+        }
+       ]
+      },
+      {
+       "id": "renew",
+       "title": "更新",
+       "scene": "指定の有効期間が切れる前に",
+       "source": "https://www.city.sapporo.jp/s038/54606.html",
+       "note": "",
+       "items": [
+        {
+         "name": "更新申請（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/54606.html",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "stop",
+       "title": "廃止・休止・再開",
+       "scene": "事業をやめる・休む・再開するとき",
+       "source": "https://www.city.sapporo.jp/s038/137143.html",
+       "note": "",
+       "items": [
+        {
+         "name": "廃止・休止・再開届（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/137143.html",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "title": "その他",
+       "scene": "",
+       "source": "https://www.city.sapporo.jp/s038/46442.html",
+       "note": "",
+       "items": [
+        {
+         "name": "個別支援計画作成業務に係る届出書",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/187786.html",
+         "memo": ""
+        },
+        {
+         "name": "業務管理体制整備に関する届出",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/96767.html",
+         "memo": ""
+        },
+        {
+         "name": "スマート申請（案内）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/183789.html",
+         "memo": "質問票もスマート申請から"
+        }
+       ]
+      }
+     ],
+     "intro": "相談支援の事業所向けです。付表・勤務形態一覧表は、相談支援の種類ごとに共通のものがあります。"
+    },
+    {
+     "slug": "shogaiji-soudan",
+     "name": "障害児相談支援",
+     "sections": [
+      {
+       "id": "new",
+       "title": "新規指定（開始）",
+       "scene": "新しく始めるとき",
+       "source": "https://www.city.sapporo.jp/s038/46442.html",
+       "note": "申請は、指定を受けたい月の前々月末営業日までに行う必要があります（市ページの注意事項）。",
+       "items": [
+        {
+         "name": "付表15（特定相談支援、障害児相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/1-15_1.xlsx",
+         "memo": "このサービスの付表"
+        },
+        {
+         "name": "勤務形態一覧表（一般、特定、障害児相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/4-20_1_1.xlsx",
+         "memo": "相談支援共通"
+        },
+        {
+         "name": "指定申請の手引き",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/122113.html",
+         "memo": "要件と手続きの説明。最初に読む"
+        },
+        {
+         "name": "新規指定申請に係る提出書類チェック表（全サービス）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/check_sinki_4_1.xlsx",
+         "memo": "必要書類の確認用"
+        },
+        {
+         "name": "指定申請書（別紙様式第一号）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01_sinki_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式1 主たる対象者を特定する理由等",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-01_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式2 苦情解決措置の概要",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-02_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式3 誓約書",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-03_1_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式1 平面図",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou1_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式2 経歴書（管理者）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou2-2_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式2 経歴書（相談支援専門員）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou2-3_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式6 実務経験証明書",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou6_1.xlsx",
+         "memo": "相談支援専門員などの実務経験用"
+        },
+        {
+         "name": "参考様式10 役員等名簿",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou10_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "様式第6号その1（体制等に関する届出書）【児童福祉】",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/yousiki6-1jidou-nendototyu_1_1.xlsx",
+         "memo": "加算の届出も新規時に必要"
+        },
+        {
+         "name": "様式第6号その2（体制等状況一覧表）【児童福祉】",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/r8ji-ichiran6-2_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "運営規程のひな型",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/188133.html",
+         "memo": ""
+        },
+        {
+         "name": "事業等開始届（障害児通所支援、障害児相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sogaijikaisitodoke_1.xlsx",
+         "memo": "新規申請時は必ず提出"
+        },
+        {
+         "name": "新規指定申請予約フォーム",
+         "format": "Webフォーム",
+         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure-alias/shogai-yoyaku/door",
+         "memo": "予約は3営業日前まで"
+        },
+        {
+         "name": "相談支援専門員等の兼務について",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/soudan_kenmu_1.xls",
+         "memo": "相談支援事業所の指定に係る書類"
+        }
+       ]
+      },
+      {
+       "id": "change",
+       "title": "変更",
+       "scene": "所在地・定員・管理者などが変わったとき",
+       "source": "https://www.city.sapporo.jp/s038/63139.html",
+       "note": "",
+       "items": [
+        {
+         "name": "変更届（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/63139.html",
+         "memo": "変更届の提出書類はここから"
+        },
+        {
+         "name": "変更届に係る提出書類 チェック表",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/47453/henko_check_sya.pdf",
+         "memo": "旧ページ掲載分。最新版かは案内ページで要確認"
+        }
+       ]
+      },
+      {
+       "id": "kasan",
+       "title": "加算・体制届",
+       "scene": "加算の算定を始める・変える・やめるとき",
+       "source": "https://www.city.sapporo.jp/s038/64645.html",
+       "note": "",
+       "items": [
+        {
+         "name": "【年度当初】体制届（地域移行支援、地域定着支援、計画相談支援、障害児相談支援）",
+         "format": "Webフォーム",
+         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure-alias/nendotousho-soudansientou/door",
+         "memo": "毎年4月。算定の有無に関係なく全事業所が提出"
+        },
+        {
+         "name": "【年度当初】提出書類チェック表",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/124322.html",
+         "memo": "全サービス共通のページ"
+        },
+        {
+         "name": "【年度当初】勤務体制・形態一覧表",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/124134.html",
+         "memo": "全サービス共通のページ"
+        },
+        {
+         "name": "加算の届出（年度当初）案内ページ",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/64645.html",
+         "memo": "令和8年度分は4/1〜4/15が受付期間でした"
+        },
+        {
+         "name": "加算の届出（年度の途中）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/46451.html",
+         "memo": "適用開始時期の例外あり"
+        },
+        {
+         "name": "【年度途中】体制届 提出書類チェック表（Excel）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/s038/145919.html",
+         "memo": "ページ内の「障害児相談支援」を選ぶ"
+        },
+        {
+         "name": "福祉・介護職員等処遇改善加算に係る届出",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/157685.html",
+         "memo": "障害福祉は所定の計画書様式を使用"
+        }
+       ]
+      },
+      {
+       "id": "renew",
+       "title": "更新",
+       "scene": "指定の有効期間が切れる前に",
+       "source": "https://www.city.sapporo.jp/s038/54606.html",
+       "note": "",
+       "items": [
+        {
+         "name": "更新申請（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/54606.html",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "stop",
+       "title": "廃止・休止・再開",
+       "scene": "事業をやめる・休む・再開するとき",
+       "source": "https://www.city.sapporo.jp/s038/137143.html",
+       "note": "",
+       "items": [
+        {
+         "name": "廃止・休止・再開届（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/137143.html",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "title": "その他",
+       "scene": "",
+       "source": "https://www.city.sapporo.jp/s038/46442.html",
+       "note": "",
+       "items": [
+        {
+         "name": "個別支援計画作成業務に係る届出書",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/187786.html",
+         "memo": ""
+        },
+        {
+         "name": "業務管理体制整備に関する届出",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/96767.html",
+         "memo": ""
+        },
+        {
+         "name": "スマート申請（案内）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/183789.html",
+         "memo": "質問票もスマート申請から"
+        }
+       ]
+      }
+     ],
+     "intro": "相談支援の事業所向けです。付表・勤務形態一覧表は、相談支援の種類ごとに共通のものがあります。"
+    },
+    {
+     "slug": "chiiki-soudan",
+     "name": "地域移行支援・地域定着支援（一般相談支援）",
+     "sections": [
+      {
+       "id": "new",
+       "title": "新規指定（開始）",
+       "scene": "新しく始めるとき",
+       "source": "https://www.city.sapporo.jp/s038/46442.html",
+       "note": "申請は、指定を受けたい月の前々月末営業日までに行う必要があります（市ページの注意事項）。",
+       "items": [
+        {
+         "name": "付表14（一般相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/1-14_1.xlsx",
+         "memo": "このサービスの付表"
+        },
+        {
+         "name": "勤務形態一覧表（一般、特定、障害児相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/4-20_1_1.xlsx",
+         "memo": "相談支援共通"
+        },
+        {
+         "name": "指定申請の手引き",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/122113.html",
+         "memo": "要件と手続きの説明。最初に読む"
+        },
+        {
+         "name": "新規指定申請に係る提出書類チェック表（全サービス）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/check_sinki_4_1.xlsx",
+         "memo": "必要書類の確認用"
+        },
+        {
+         "name": "指定申請書（別紙様式第一号）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01_sinki_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式1 主たる対象者を特定する理由等",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-01_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式2 苦情解決措置の概要",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-02_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "標準様式3 誓約書",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/01-03_1_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式1 平面図",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou1_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式2 経歴書（管理者）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou2-2_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式2 経歴書（相談支援専門員）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou2-3_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "参考様式6 実務経験証明書",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou6_1.xlsx",
+         "memo": "相談支援専門員などの実務経験用"
+        },
+        {
+         "name": "参考様式10 役員等名簿",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/sankou10_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "様式第6号その1（体制等に関する届出書）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/yousiki6-1sya-nendototyu_1_1.xlsx",
+         "memo": "加算の届出も新規時に必要"
+        },
+        {
+         "name": "様式第6号その2（体制等状況一覧表）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/r8ichiran6-2_1.xlsx",
+         "memo": ""
+        },
+        {
+         "name": "運営規程のひな型",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/188133.html",
+         "memo": ""
+        },
+        {
+         "name": "事業等開始届（障害福祉サービス、相談支援）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/kaishitodoke_sya_1.xlsx",
+         "memo": "新規申請時は必ず提出"
+        },
+        {
+         "name": "新規指定申請予約フォーム",
+         "format": "Webフォーム",
+         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure-alias/shogai-yoyaku/door",
+         "memo": "予約は3営業日前まで"
+        },
+        {
+         "name": "相談支援専門員等の兼務について",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/documents/46442/soudan_kenmu_1.xls",
+         "memo": "相談支援事業所の指定に係る書類"
+        }
+       ]
+      },
+      {
+       "id": "change",
+       "title": "変更",
+       "scene": "所在地・定員・管理者などが変わったとき",
+       "source": "https://www.city.sapporo.jp/s038/63139.html",
+       "note": "",
+       "items": [
+        {
+         "name": "変更届（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/63139.html",
+         "memo": "変更届の提出書類はここから"
+        },
+        {
+         "name": "変更届に係る提出書類 チェック表",
+         "format": "PDF",
+         "url": "https://www.city.sapporo.jp/documents/47453/henko_check_sya.pdf",
+         "memo": "旧ページ掲載分。最新版かは案内ページで要確認"
+        }
+       ]
+      },
+      {
+       "id": "kasan",
+       "title": "加算・体制届",
+       "scene": "加算の算定を始める・変える・やめるとき",
+       "source": "https://www.city.sapporo.jp/s038/64645.html",
+       "note": "",
+       "items": [
+        {
+         "name": "【年度当初】体制届（地域移行支援、地域定着支援、計画相談支援、障害児相談支援）",
+         "format": "Webフォーム",
+         "url": "https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure-alias/nendotousho-soudansientou/door",
+         "memo": "毎年4月。算定の有無に関係なく全事業所が提出"
+        },
+        {
+         "name": "【年度当初】提出書類チェック表",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/124322.html",
+         "memo": "全サービス共通のページ"
+        },
+        {
+         "name": "【年度当初】勤務体制・形態一覧表",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/124134.html",
+         "memo": "全サービス共通のページ"
+        },
+        {
+         "name": "加算の届出（年度当初）案内ページ",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/64645.html",
+         "memo": "令和8年度分は4/1〜4/15が受付期間でした"
+        },
+        {
+         "name": "加算の届出（年度の途中）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/46451.html",
+         "memo": "適用開始時期の例外あり"
+        },
+        {
+         "name": "【年度途中】体制届 提出書類チェック表（Excel）",
+         "format": "Excel",
+         "url": "https://www.city.sapporo.jp/s038/145919.html",
+         "memo": "ページ内の「一般相談支援、特定相談支援、計画相談支援」を選ぶ"
+        },
+        {
+         "name": "福祉・介護職員等処遇改善加算に係る届出",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/157685.html",
+         "memo": "障害福祉は所定の計画書様式を使用"
+        }
+       ]
+      },
+      {
+       "id": "renew",
+       "title": "更新",
+       "scene": "指定の有効期間が切れる前に",
+       "source": "https://www.city.sapporo.jp/s038/54606.html",
+       "note": "",
+       "items": [
+        {
+         "name": "更新申請（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/54606.html",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "stop",
+       "title": "廃止・休止・再開",
+       "scene": "事業をやめる・休む・再開するとき",
+       "source": "https://www.city.sapporo.jp/s038/137143.html",
+       "note": "",
+       "items": [
+        {
+         "name": "廃止・休止・再開届（案内ページ）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/137143.html",
+         "memo": ""
+        }
+       ]
+      },
+      {
+       "id": "other",
+       "title": "その他",
+       "scene": "",
+       "source": "https://www.city.sapporo.jp/s038/46442.html",
+       "note": "",
+       "items": [
+        {
+         "name": "個別支援計画作成業務に係る届出書",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/187786.html",
+         "memo": ""
+        },
+        {
+         "name": "業務管理体制整備に関する届出",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/96767.html",
+         "memo": ""
+        },
+        {
+         "name": "スマート申請（案内）",
+         "format": "HTML",
+         "url": "https://www.city.sapporo.jp/s038/183789.html",
+         "memo": "質問票もスマート申請から"
+        }
+       ]
+      }
+     ],
+     "intro": "相談支援の事業所向けです。付表・勤務形態一覧表は、相談支援の種類ごとに共通のものがあります。"
     }
    ]
   }
