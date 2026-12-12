@@ -69,7 +69,7 @@ export default async function FormsServicePage({ params }: Props) {
           </div>
         ) : null}
 
-        <FormsNotice municipality={m.municipality} confirmed={m.confirmed} depts={[{ field: f.name, dept: f.dept }]} />
+        <FormsNotice municipality={m.municipality} confirmed={m.confirmed} depts={[{ field: f.name, dept: f.dept, slug: f.slug }]} />
 
         <nav aria-label="場面から探す" className="flex flex-wrap gap-2">
           {s.sections.map((sec) => (

@@ -73,7 +73,7 @@ export default async function FormsCityPage({ params }: Props) {
         <FormsNotice
           municipality={m.municipality}
           confirmed={m.confirmed}
-          depts={m.fields.map((f) => ({ field: f.name, dept: f.dept }))}
+          depts={m.fields.map((f) => ({ field: f.name, dept: f.dept, slug: f.slug }))}
         />
       </article>
     </main>

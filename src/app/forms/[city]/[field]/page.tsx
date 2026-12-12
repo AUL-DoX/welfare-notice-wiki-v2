@@ -54,7 +54,7 @@ export default async function FormsFieldPage({ params }: Props) {
           </p>
         </header>
 
-        <FormsNotice municipality={m.municipality} confirmed={m.confirmed} depts={[{ field: f.name, dept: f.dept }]} />
+        <FormsNotice municipality={m.municipality} confirmed={m.confirmed} depts={[{ field: f.name, dept: f.dept, slug: f.slug }]} />
 
         <ul className="grid gap-3 sm:grid-cols-2">
           {f.services.map((s) => (
