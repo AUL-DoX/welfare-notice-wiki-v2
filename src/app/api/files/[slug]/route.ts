@@ -15,6 +15,12 @@ export async function GET(_request: Request, { params }: RouteProps) {
     return NextResponse.json({ message: "Not found" }, { status: 404 });
   }
 
+  // ウェブページの文字を写し取った資料（.md）は、表や添付ファイルが欠けるので、公式ページを直接開く
+  if (file.sourceType === "md") {
+    const sourceUrl = file.buffer.toString("utf8", 0, 2000).match(/^元URL:[ \t]*(https?:\/\/\S+)/m)?.[1];
+    if (sourceUrl) return NextResponse.redirect(sourceUrl, 307);
+  }
+
   const contentType = getContentType(file.sourceType);
 
   return new NextResponse(file.buffer, {
