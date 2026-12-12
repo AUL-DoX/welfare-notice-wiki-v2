@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import JSZip from "jszip";
 import { XMLParser } from "fast-xml-parser";
 import matter from "gray-matter";
+import { guessCategory } from "@/lib/guess-category";
 import { DOCUMENT_CATEGORY_LABELS, type DocumentCategory } from "@/lib/document-categories";
 import { extractDocxText, extractXlsxText } from "@/lib/office-text";
 import { normalizeForSearch } from "@/lib/search-normalize";
@@ -290,13 +291,13 @@ export async function getDocumentFileBuffer(slug: string) {
  */
 async function applyCategoryOverrides(documents: DocumentRecord[]): Promise<DocumentRecord[]> {
   const overrideMap = await loadCategoryMap();
-  if (Object.keys(overrideMap).length === 0) {
-    return documents;
-  }
 
   return documents.map((doc) => {
-    const override = overrideMap[doc.slug];
-    return override && override !== doc.category ? { ...doc, category: override } : doc;
+    const assigned = overrideMap[doc.slug] ?? doc.category;
+    // 手で付けた分類はそのまま使い、未分類のものだけタイトルから仕分ける
+    const category =
+      assigned === "unclassified" ? (guessCategory(`${doc.title} ${doc.fileName}`) ?? assigned) : assigned;
+    return category !== doc.category ? { ...doc, category } : doc;
   });
 }
 
