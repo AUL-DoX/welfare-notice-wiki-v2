@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { CheckNote } from "@/components/check-note";
 import { ClaimFormTable } from "@/components/claim-form-table";
 import { LedgerNote } from "@/components/ledger-note";
 import { TermNote } from "@/components/term-note";
@@ -111,6 +112,7 @@ export default async function KokuhorenErrorPage({ params }: Props) {
         </section>
 
         <LedgerNote pageKey={`${svc}/${entry.key}`} />
+        <CheckNote pageKey={`${svc}/${entry.key}`} />
         <ClaimFormTable pageKey={`${svc}/${entry.key}`} />
         <TermNote pageKey={`${svc}/${entry.key}`} />
 
