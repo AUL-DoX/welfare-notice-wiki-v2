@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { isAdminModeCookie } from "@/lib/admin";
 import { AdminBar } from "@/components/admin-bar";
+import { CrossSearchBar } from "@/components/cross-search-bar";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
@@ -31,6 +32,7 @@ export default async function RootLayout({
     <html lang="ja" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <SiteHeader />
+        <CrossSearchBar />
         {children}
         <SiteFooter />
         <AdminBar isAdmin={isAdmin} />
