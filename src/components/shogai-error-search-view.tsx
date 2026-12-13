@@ -9,6 +9,7 @@ import {
   isBrief,
   matchesEntry,
 } from "@/lib/shogai-error-search";
+import { errorPageHref } from "@/components/error-result-link";
 
 const DATA = rawData as unknown as ShogaiData;
 
@@ -31,6 +32,22 @@ export function ShogaiErrorSearchView() {
 
   const openEntry = openKey ? DATA.entries[openKey] : null;
 
+  // コードが一致するか候補が1件なら開く。複数なら一覧を見せる
+  const submit = () => {
+    if (!normalizedTerm) return;
+    const exact = filteredKeys.filter((key) => DATA.entries[key].code?.toLowerCase() === normalizedTerm);
+    const only = exact.length === 1 ? exact[0] : filteredKeys.length === 1 ? filteredKeys[0] : null;
+    if (only) openResult(only);
+    else document.getElementById("aulssw-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // 解説ページがあるコードは直接開く。ないものは小窓で表示する
+  const openResult = (key: string) => {
+    const href = errorPageHref("shogai", key, DATA.entries[key].code);
+    if (href) window.location.assign(href);
+    else setOpenKey(key);
+  };
+
   useEffect(() => {
     if (!openEntry) return;
     const handler = (event: KeyboardEvent) => {
@@ -50,7 +67,14 @@ export function ShogaiErrorSearchView() {
           <div className="aulssw-headwrap">
             <div className="aulssw-eyebrow">障害福祉サービス費等 請求エラー対応</div>
             <h1 className="aulssw-title">障がい福祉エラーコード検索</h1>
-            <div className="aulssw-searchbar">
+            <form
+              className="aulssw-searchbar"
+              role="search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                submit();
+              }}
+            >
               <input
                 type="text"
                 value={query}
@@ -61,11 +85,14 @@ export function ShogaiErrorSearchView() {
               <span className="aulssw-count">
                 {filteredKeys.length} / {DATA.order.length} 件
               </span>
-            </div>
+              <button type="submit" className="aulssw-searchbtn">
+                検索する
+              </button>
+            </form>
           </div>
         </div>
 
-        <div className="aulssw-main">
+        <div className="aulssw-main" id="aulssw-results">
           <div className="aulssw-hint">
             コード（例 <b>EG27</b>）またはメッセージの一部を入力すると絞り込まれます。全{" "}
             <b>{DATA.order.length}</b> 件収録。
@@ -97,7 +124,7 @@ export function ShogaiErrorSearchView() {
                   <li
                     key={key}
                     className={`aulssw-row${brief ? " aulssw-is-brief" : ""}`}
-                    onClick={() => setOpenKey(key)}
+                    onClick={() => openResult(key)}
                   >
                     <div className="aulssw-rowtop">
                       <span className={`aulssw-code${brief ? " aulssw-brief" : ""}`}>
@@ -244,6 +271,17 @@ export function ShogaiErrorSearchView() {
           padding-right: 6px;
           font-family: var(--aulssw-mono);
         }
+        .aulssw .aulssw-searchbar .aulssw-searchbtn {
+          flex-shrink: 0;
+          background: #1c1917;
+          color: #ffffff;
+          border: none;
+          border-radius: 6px;
+          padding: 10px 18px;
+          font-size: 17px;
+          font-weight: 700;
+          cursor: pointer;
+        }
         .aulssw .aulssw-main {
           max-width: 960px;
           margin: 0 auto;
@@ -350,7 +388,7 @@ export function ShogaiErrorSearchView() {
         }
         .aulssw mark {
           background: #ffe28a;
-          color: inherit;
+          color: #000000;
           border-radius: 2px;
           padding: 0 1px;
         }
