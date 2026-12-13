@@ -1,12 +1,37 @@
 // 請求書類の「どの欄を見るか」を示す簡単な図（ページごと）。
-// 欄の位置は、北海道国保連「返戻対応マニュアル（介護請求）」の図（様式第十一）と突き合わせたもの。
-const PAGES = new Set(["kaigo/12P5"]);
+// 欄の位置は、北海道国保連「返戻対応マニュアル（介護請求）」の図（様式第二・様式第十一）と突き合わせたもの。
 
 const cell = "border border-stone-400 px-2 py-2";
 const sub = "text-stone-500";
 
+const mark = "border-4 border-red-600 bg-yellow-200 px-2 py-3 font-semibold text-stone-950";
+
+// 12QT：請求明細書（様式第二）の左上、被保険者の欄
+function Map12QT() {
+  return (
+    <aside className="space-y-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
+      <h2 className="text-lg font-semibold text-stone-950">ここを見る：請求明細書の「生年月日・性別」（左上）</h2>
+      <div className="grid grid-cols-3 bg-white text-center text-sm" role="img" aria-label="請求明細書の左上。生年月日と性別の欄を見ます。">
+        <div className={`${cell} ${sub} col-span-3`}>被保険者番号（あわせて確認）</div>
+        <div className={`${cell} ${sub} col-span-3`}>氏名</div>
+        <div className={`${mark} col-span-2`}>👉 生年月日</div>
+        <div className={mark}>👉 性別</div>
+      </div>
+      <p className="leading-8 text-stone-800">
+        <strong>被保険者証と違っていたら</strong>：直して再請求します。請求ソフトの利用者情報も直します。
+        <br />
+        <strong>合っていたら</strong>：市町村（保険者）に、受給者台帳の登録を確認します。
+      </p>
+      <p className="text-xs text-stone-600">
+        当サイトで簡略化した図です（様式第二の左上の部分）。給付管理票にも同じ欄があります。
+      </p>
+    </aside>
+  );
+}
+
 export function FormMap({ pageKey }: { pageKey: string }) {
-  if (!PAGES.has(pageKey)) return null;
+  if (pageKey === "kaigo/12QT") return <Map12QT />;
+  if (pageKey !== "kaigo/12P5") return null;
   return (
     <aside className="space-y-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
       <h2 className="text-lg font-semibold text-stone-950">ここを見る：給付管理票の「作成区分」（右上）</h2>
