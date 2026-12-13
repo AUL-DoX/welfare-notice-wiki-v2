@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { CheckNote } from "@/components/check-note";
 import { ClaimFormTable } from "@/components/claim-form-table";
+import { FormMap } from "@/components/form-map";
 import { LedgerNote } from "@/components/ledger-note";
 import { TermNote } from "@/components/term-note";
 import {
@@ -111,6 +112,7 @@ export default async function KokuhorenErrorPage({ params }: Props) {
           </p>
         </section>
 
+        <FormMap pageKey={`${svc}/${entry.key}`} />
         <LedgerNote pageKey={`${svc}/${entry.key}`} />
         <CheckNote pageKey={`${svc}/${entry.key}`} />
         <ClaimFormTable pageKey={`${svc}/${entry.key}`} />
