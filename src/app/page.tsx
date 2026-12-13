@@ -6,6 +6,7 @@ import { SourceFileLink } from "@/components/source-file-link";
 import { searchOtherTools } from "@/lib/cross-search";
 import { searchForms } from "@/lib/forms";
 import { JsonLd } from "@/components/json-ld";
+import { ErrorResultLink } from "@/components/error-result-link";
 import { BASE_URL } from "@/lib/kokuhoren-errors";
 
 export const dynamic = "force-dynamic";
@@ -170,10 +171,12 @@ export default async function Home({ searchParams }: HomeProps) {
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {crossSearch.henrei.items.map((match) => (
                     <li key={match.key} className="text-sm leading-6 text-stone-700">
-                      <span className="mr-2 rounded bg-orange-200/70 px-1.5 py-0.5 font-mono text-xs font-semibold text-orange-950">
-                        {match.entry.code ?? "—"}
-                      </span>
-                      {match.entry.title}
+                      <ErrorResultLink service="kaigo" entryKey={match.key} code={match.entry.code}>
+                        <span className="mr-2 rounded bg-orange-200/70 px-1.5 py-0.5 font-mono text-xs font-semibold text-orange-950">
+                          {match.entry.code ?? "—"}
+                        </span>
+                        {match.entry.title}
+                      </ErrorResultLink>
                     </li>
                   ))}
                 </ul>
@@ -196,10 +199,12 @@ export default async function Home({ searchParams }: HomeProps) {
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {crossSearch.shogai.items.map((match) => (
                     <li key={match.key} className="text-sm leading-6 text-stone-700">
-                      <span className="mr-2 rounded bg-sky-200/70 px-1.5 py-0.5 font-mono text-xs font-semibold text-sky-950">
-                        {match.entry.code}
-                      </span>
-                      {match.entry.title}
+                      <ErrorResultLink service="shogai" entryKey={match.key} code={match.entry.code}>
+                        <span className="mr-2 rounded bg-sky-200/70 px-1.5 py-0.5 font-mono text-xs font-semibold text-sky-950">
+                          {match.entry.code}
+                        </span>
+                        {match.entry.title}
+                      </ErrorResultLink>
                     </li>
                   ))}
                 </ul>

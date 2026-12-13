@@ -10,6 +10,7 @@ import {
   matchesEntry,
   parseContent,
 } from "@/lib/henrei-search";
+import { errorPageHref } from "@/components/error-result-link";
 
 const DATA = rawHenreiData as unknown as HenreiData;
 
@@ -95,7 +96,12 @@ export function HenreiSearchView() {
                   <li
                     key={key}
                     className={`aulrtm-row${brief ? " aulrtm-is-brief" : ""}`}
-                    onClick={() => setOpenKey(key)}
+                    onClick={() => {
+                      // 解説ページがあるコードは直接開く。ないもの（メッセージ返戻）は小窓で表示する
+                      const href = errorPageHref("kaigo", key, entry.code);
+                      if (href) window.location.assign(href);
+                      else setOpenKey(key);
+                    }}
                   >
                     <div className="aulrtm-rowtop">
                       {entry.code ? (
@@ -350,7 +356,7 @@ export function HenreiSearchView() {
         }
         .aulrtm mark {
           background: #ffe28a;
-          color: inherit;
+          color: #000000;
           border-radius: 2px;
           padding: 0 1px;
         }
