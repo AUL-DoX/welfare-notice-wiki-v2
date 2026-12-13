@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { normalizeForSearch } from "@/lib/search-normalize";
 
@@ -12,6 +13,7 @@ const MAX = 30;
 export function KokuhorenSearch({ items, initialQuery }: { items: SearchItem[]; initialQuery: string }) {
   const [q, setQ] = useState(initialQuery);
   const [service, setService] = useState<"all" | "kaigo" | "shogai">("all");
+  const router = useRouter();
 
   const term = normalizeForSearch(q).toLowerCase().trim();
   const hits = useMemo(() => {
@@ -23,6 +25,14 @@ export function KokuhorenSearch({ items, initialQuery }: { items: SearchItem[]; 
     );
     return [...exact, ...rest];
   }, [items, term, service]);
+
+  // コードが一致するものが1件、または候補が1件なら解説ページを開く。複数なら一覧を見せる
+  const submit = () => {
+    const exact = hits.filter((i) => i.c.toLowerCase() === term);
+    const only = exact.length === 1 ? exact[0] : hits.length === 1 ? hits[0] : null;
+    if (only) router.push(`/kokuhoren-error/${only.s}/${encodeURIComponent(only.k)}`);
+    else document.getElementById("kokuhoren-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const chip = (value: "all" | "kaigo" | "shogai", label: string) => (
     <button
@@ -41,10 +51,17 @@ export function KokuhorenSearch({ items, initialQuery }: { items: SearchItem[]; 
 
   return (
     <div className="space-y-3">
-      <form role="search" onSubmit={(e) => e.preventDefault()}>
+      <form
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+      >
         <label htmlFor="kokuhoren-q" className="mb-1 block text-sm font-semibold text-stone-700">
           エラーコードまたはメッセージの一部を入力してください
         </label>
+        <div className="flex flex-col gap-2 sm:flex-row">
         <input
           id="kokuhoren-q"
           type="search"
@@ -54,12 +71,20 @@ export function KokuhorenSearch({ items, initialQuery }: { items: SearchItem[]; 
           className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-lg outline-none focus:border-amber-900"
           autoComplete="off"
         />
+          <button
+            type="submit"
+            className="shrink-0 rounded-xl bg-stone-900 px-6 py-3 text-lg font-semibold text-white hover:bg-amber-900"
+          >
+            検索する
+          </button>
+        </div>
       </form>
       <div className="flex flex-wrap gap-2" role="group" aria-label="対象サービスで絞り込み">
         {chip("all", "すべて")}
         {chip("kaigo", "介護")}
         {chip("shogai", "障がい福祉")}
       </div>
+      <div id="kokuhoren-results">
       {term ? (
         hits.length === 0 ? (
           <p className="text-stone-700">
@@ -87,6 +112,7 @@ export function KokuhorenSearch({ items, initialQuery }: { items: SearchItem[]; 
           </div>
         )
       ) : null}
+      </div>
     </div>
   );
 }
