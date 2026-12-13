@@ -18,7 +18,36 @@ const CHECK_NOTES: Record<string, { checks: { text: string; details?: string[] }
   },
 };
 
+// EG61：月の途中の利用開始で出る仮審査エラー。実務経験に基づくので、断定せず確認先を添える
+function NoteEG61() {
+  return (
+    <aside className="space-y-3 rounded-xl border border-sky-200 bg-sky-50 p-4">
+      <h2 className="text-lg font-semibold text-sky-950">月の途中で利用を始めた場合</h2>
+      <p className="leading-8 text-stone-800">
+        仮審査で EG61 が表示されることがあります。実務では、<strong>返戻にならず、そのままでよい場合が多い</strong>
+        エラーです。
+      </p>
+      <p className="leading-8 text-stone-800">
+        ただし扱いは状況によって異なるため、札幌市の事業所は
+        <a href="https://ttzk.graffer.jp/city-sapporo/smart-apply/apply-procedure-alias/situmonhyo" className="underline" target="_blank" rel="noopener noreferrer">
+          スマート申請（質問票）
+        </a>
+        で確認することをおすすめします。
+      </p>
+      <div>
+        <p className="leading-8 text-stone-800">次の場合は、入力を直してください。</p>
+        <ul className="list-disc pl-6 leading-8 text-stone-800">
+          <li>契約開始年月日の入力が間違っている</li>
+          <li>契約終了年月日が、支給決定の終了日より後になっている</li>
+        </ul>
+      </div>
+      <p className="text-xs text-stone-600">当サイトによる実務上の補足です。公表資料の原因と対応方法は、下に掲載しています。</p>
+    </aside>
+  );
+}
+
 export function CheckNote({ pageKey }: { pageKey: string }) {
+  if (pageKey === "shogai/EG61") return <NoteEG61 />;
   const note = CHECK_NOTES[pageKey];
   if (!note) return null;
   return (
