@@ -10,10 +10,10 @@ export function FormMap({ pageKey }: { pageKey: string }) {
   return (
     <aside className="space-y-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
       <h2 className="text-lg font-semibold text-stone-950">ここを見る：給付管理票の「作成区分」（右上）</h2>
-      <div className="grid grid-cols-3 bg-white text-center text-xs sm:text-sm" role="img" aria-label="給付管理票の上の部分。右上の作成区分の欄を見ます。">
+      <div className="grid grid-cols-2 bg-white sm:grid-cols-3 text-center text-xs sm:text-sm" role="img" aria-label="給付管理票の上の部分。右上の作成区分の欄を見ます。">
         <div className={`${cell} ${sub}`}>保険者番号</div>
         <div className={`${cell} ${sub}`}>保険者名</div>
-        <div className="row-span-2 border-4 border-red-600 bg-yellow-200 px-2 py-2 text-left font-semibold text-stone-950">
+        <div className="order-first col-span-2 border-4 sm:order-none sm:col-span-1 sm:row-span-2 border-red-600 bg-yellow-200 px-2 py-2 text-left font-semibold text-stone-950">
           👉 作成区分
           <ol className="mt-1 list-decimal pl-5 font-normal">
             <li>居宅介護支援事業者作成</li>
