@@ -39,6 +39,8 @@ const TRIAL_PAGES: Record<string, string[]> = {
     "請求明細書の「1割相当額」と「利用者負担額②」の入力内容",
     "その利用者に「市町村が定める額」（給付費等の額の特例）があるか",
   ],
+  // EG28は確認項目を上の「ここを見る」に書いているので、言葉の説明だけ出す
+  "shogai/EG28": [],
   "shogai/EG29": [
     "受給者証で、その利用者が上限額管理の対象かどうか",
     "対象でない場合、請求明細書の上限額管理事業所の「管理結果」に値が入っていないか",
@@ -56,22 +58,37 @@ export function LedgerNote({ pageKey }: { pageKey: string }) {
         {kaigo ? "市町村（保険者）が管理している利用者の情報です。" : "市町村が管理している、利用者の支給決定などの情報です。"}
         <strong>事業所の手元にはありません。</strong>
       </p>
-      <div>
-        <h3 className="font-semibold text-stone-900">まず確認すること</h3>
-        <ul className="list-disc pl-6 leading-8 text-stone-800">
-          {checks.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-          {kaigo ? (
-            <li>
-              {pageKey === "kaigo/12PA" ? "認定が確定しているのに返戻になる場合は" : "誤りがなければ"}、市町村（保険者）に問い合わせる。64歳以下の第2号被保険者（Hから始まる被保険者番号）の場合は、北海道総合振興局（振興局）・市の保護課へ
-            </li>
-          ) : (
-            <li>誤りがなければ、受給者証を発行した市町村に問い合わせる</li>
-          )}
-        </ul>
-      </div>
+      {checks.length > 0 && (
+        <div>
+          <h3 className="font-semibold text-stone-900">まず確認すること</h3>
+          <ul className="list-disc pl-6 leading-8 text-stone-800">
+            {checks.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+            {kaigo ? (
+              <li>
+                {pageKey === "kaigo/12PA" ? "認定が確定しているのに返戻になる場合は" : "誤りがなければ"}、市町村（保険者）に問い合わせる。64歳以下の第2号被保険者（Hから始まる被保険者番号）の場合は、北海道総合振興局（振興局）・市の保護課へ
+              </li>
+            ) : (
+              <li>誤りがなければ、受給者証を発行した市町村に問い合わせる</li>
+            )}
+          </ul>
+        </div>
+      )}
       <p className="text-xs text-stone-600">当サイトによる補足です。公表資料の原因と対応方法は、下に掲載しています。</p>
+    </aside>
+  );
+}
+
+// 特定のエラーに限らない場所（検索結果など）で出す、言葉の説明
+export function LedgerTermCard() {
+  return (
+    <aside className="space-y-2 rounded-xl border border-sky-200 bg-sky-50 p-4">
+      <h2 className="text-lg font-semibold text-sky-950">受給者台帳とは</h2>
+      <p className="leading-8 text-stone-800">
+        市町村が管理している、利用者の認定や支給決定などの情報です。<strong>事業所の手元にはありません。</strong>
+      </p>
+      <p className="text-xs text-stone-600">当サイトによる補足です。</p>
     </aside>
   );
 }

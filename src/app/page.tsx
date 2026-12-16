@@ -7,6 +7,7 @@ import { searchOtherTools } from "@/lib/cross-search";
 import { searchForms } from "@/lib/forms";
 import { JsonLd } from "@/components/json-ld";
 import { ErrorResultLink } from "@/components/error-result-link";
+import { LedgerTermCard } from "@/components/ledger-note";
 import { BASE_URL } from "@/lib/kokuhoren-errors";
 
 export const dynamic = "force-dynamic";
@@ -152,6 +153,13 @@ export default async function Home({ searchParams }: HomeProps) {
             <p className="text-sm text-stone-500">現在 {sourceCount} 件収録</p>
           </div>
         </section>
+
+        {/* 「受給者台帳」が検索語か、表示中のエラー名にあるときだけ、言葉の説明を出す */}
+        {crossSearch &&
+        (query.includes("受給者台帳") ||
+          [...crossSearch.henrei.items, ...crossSearch.shogai.items].some((m) => m.entry.title.includes("受給者台帳"))) ? (
+          <LedgerTermCard />
+        ) : null}
 
         {crossSearch && (crossSearch.henrei.total > 0 || crossSearch.shogai.total > 0) ? (
           <section className="grid gap-3 sm:grid-cols-2">
