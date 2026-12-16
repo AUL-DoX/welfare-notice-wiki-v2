@@ -29,8 +29,38 @@ function Map12QT() {
   );
 }
 
+// EG28：2つの書類の数字を比べる。公表資料の原因・対応方法に基づく（欄の位置は示さない）
+function MapEG28() {
+  return (
+    <aside className="space-y-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
+      <h2 className="text-lg font-semibold text-stone-950">ここを見る：「契約支給量」と受給者証の「支給量」</h2>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 text-center">
+        <div className={mark}>
+          <span className="block text-xs font-normal">請求明細書（契約情報の欄）</span>
+          👉 契約支給量
+        </div>
+        <div className="self-center text-xl font-bold text-stone-950">≦</div>
+        <div className={mark}>
+          <span className="block text-xs font-normal">受給者証</span>
+          👉 支給量
+        </div>
+      </div>
+      <p className="leading-8 text-stone-800">
+        <strong>契約支給量のほうが大きければ</strong>：直して再請求します。
+        <br />
+        <strong>超えていなければ</strong>：請求明細書の「利用日数管理票・対象期間」の設定を確認し、それでも分からなければ、市町村に受給者台帳の支給決定を確認します。
+      </p>
+      <p className="leading-8 text-stone-800">
+        支給量が「当該月の日数から8日を引いた日数」の場合は、月ごとに上限が変わります。
+      </p>
+      <p className="text-xs text-stone-600">当サイトによる補足です。公表資料の原因と対応方法は、下に掲載しています。</p>
+    </aside>
+  );
+}
+
 export function FormMap({ pageKey }: { pageKey: string }) {
   if (pageKey === "kaigo/12QT") return <Map12QT />;
+  if (pageKey === "shogai/EG28") return <MapEG28 />;
   if (pageKey !== "kaigo/12P5") return null;
   return (
     <aside className="space-y-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
