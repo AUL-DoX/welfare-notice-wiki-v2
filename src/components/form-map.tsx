@@ -29,30 +29,20 @@ function Map12QT() {
   );
 }
 
-// EG28：2つの書類の数字を比べる。公表資料の原因・対応方法に基づく（欄の位置は示さない）
+// EG28：受給者証の支給量と比べる。不慣れな担当者が迷わないよう、短くする
 function MapEG28() {
   return (
     <aside className="space-y-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-4">
-      <h2 className="text-lg font-semibold text-stone-950">ここを見る：「契約支給量」と受給者証の「支給量」</h2>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 text-center">
-        <div className={mark}>
-          <span className="block text-xs font-normal">請求明細書（契約情報の欄）</span>
-          👉 契約支給量
-        </div>
-        <div className="self-center text-xl font-bold text-stone-950">≦</div>
-        <div className={mark}>
-          <span className="block text-xs font-normal">受給者証</span>
-          👉 支給量
-        </div>
-      </div>
-      <p className="leading-8 text-stone-800">
-        <strong>契約支給量のほうが大きければ</strong>：直して再請求します。
-        <br />
-        <strong>超えていなければ</strong>：請求明細書の「利用日数管理票・対象期間」の設定を確認し、それでも分からなければ、市町村に受給者台帳の支給決定を確認します。
-      </p>
-      <p className="leading-8 text-stone-800">
-        支給量が「当該月の日数から8日を引いた日数」の場合は、月ごとに上限が変わります。
-      </p>
+      <h2 className="text-lg font-semibold text-stone-950">ここを見る：受給者証の「決定支給量」</h2>
+      <p className="leading-8 text-stone-800">請求明細書の「契約支給量」が、決定支給量を超えていると判定されています。</p>
+      <ol className="list-decimal pl-6 leading-8 text-stone-800">
+        <li>
+          <strong>受給者証の決定支給量より大きい数（日数や時間数など）を入れていたら</strong>：直して再請求します。
+        </li>
+        <li>
+          <strong>受給者証どおりなら</strong>：市町村に、受給者台帳の決定支給量を確認します。
+        </li>
+      </ol>
       <p className="text-xs text-stone-600">当サイトによる補足です。公表資料の原因と対応方法は、下に掲載しています。</p>
     </aside>
   );
