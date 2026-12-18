@@ -1,6 +1,19 @@
 // 公表資料だけでは確認する場所が分かりにくいエラーへの、当サイトの補足（ページごと）。
 // 1〜3は公表資料の「原因」の言い換え、転居の項目は実務上の補足。
-const CHECK_NOTES: Record<string, { checks: { text: string; details?: string[] }[]; footnote?: string }> = {
+const CHECK_NOTES: Record<
+  string,
+  { title?: string; intro?: string; checks: { text: string; details?: string[] }[]; footnote?: string }
+> = {
+  // 基準該当事業所で算定できない報酬の具体名は、公表資料で確認できていないので載せない
+  "shogai/EF27": {
+    title: "ここを見る：実績記録票の「加算」の欄",
+    intro: "基準該当事業所は、指定事業所と違って、算定できない報酬・加算があります。その加算を入れていませんか。",
+    checks: [
+      { text: "入れていたら：その加算を外して再請求します。" },
+      { text: "入れていないのに出るなら：事業所台帳の区分（指定／基準該当）が、実際と合っているかを、市町村に確認します。" },
+    ],
+    footnote: "※ 算定できる加算は、サービスの種類で違います。",
+  },
   "shogai/PP19": {
     checks: [
       { text: "実績記録票にあるサービスが、請求明細書にも入っているか（入れ忘れがないか）" },
@@ -52,7 +65,8 @@ export function CheckNote({ pageKey }: { pageKey: string }) {
   if (!note) return null;
   return (
     <aside className="space-y-3 rounded-xl border border-sky-200 bg-sky-50 p-4">
-      <h2 className="text-lg font-semibold text-sky-950">チェックしたいポイント</h2>
+      <h2 className="text-lg font-semibold text-sky-950">{note.title ?? "チェックしたいポイント"}</h2>
+      {note.intro && <p className="leading-8 text-stone-800">{note.intro}</p>}
       <ol className="list-decimal pl-6 leading-8 text-stone-800">
         {note.checks.map((c) => (
           <li key={c.text}>
