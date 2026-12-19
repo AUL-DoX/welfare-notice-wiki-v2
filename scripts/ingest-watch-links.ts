@@ -21,6 +21,18 @@ function makeId(url: string): string {
   return crypto.createHash("sha1").update(url).digest("hex").slice(0, 16);
 }
 
+// 監視レポートの題には、ウェブページの「&amp;」などが残ることがあるので、元の記号に戻す
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (_match, code: string) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_match, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
 function parseReport(markdown: string): Array<Omit<WatchLinkItem, "id" | "promotedSlug" | "collectedAt">> {
   const items: Array<Omit<WatchLinkItem, "id" | "promotedSlug" | "collectedAt">> = [];
   let currentSource: string | null = null;
@@ -34,7 +46,7 @@ function parseReport(markdown: string): Array<Omit<WatchLinkItem, "id" | "promot
 
     const item = line.match(/^-\s+\[(.+?)\]\((.+?)\)/);
     if (item && currentSource) {
-      items.push({ source: currentSource, title: item[1].trim(), url: item[2].trim() });
+      items.push({ source: currentSource, title: decodeEntities(item[1]).trim(), url: item[2].trim() });
     }
   }
 
