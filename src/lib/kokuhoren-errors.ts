@@ -203,6 +203,6 @@ export function errorTitle(e: KokuhorenError): string {
 export function errorDescription(e: KokuhorenError): string {
   const head = `国保連の${SEARCH_LABEL[e.service]}請求エラー${e.code}「${e.title}」。`;
   return e.detailed
-    ? `${head}公式資料をもとに整理した原因と対応方法、出典を掲載しています。`
+    ? `${head}${e.service === "shogai" ? "公式資料の" : "公式資料をもとに整理した"}原因と対応方法、出典を掲載しています。`
     : `${head}このサイトには原因・対応方法の解説を収録していません。出典と関連コードを掲載しています。`;
 }
