@@ -37,6 +37,10 @@ export interface KokuhorenError {
   detailed: boolean;
   sourceName: string;
   sourceKind: string;
+  /** 資料の版。原本で確認できていないものは「確認要」 */
+  sourceVersion: string;
+  /** サイトに取り込んだ日 */
+  importedOn: string;
 }
 
 // 項目の先頭を示す記号（①、・、→、※、(1) など）。この記号で始まる行は前の行に連結しない。
@@ -100,6 +104,8 @@ function buildKaigo(): KokuhorenError[] {
       extraBlocks,
       detailed: !!e.content,
       sourceName: SRC_HOKKAIDO_KAIGO,
+      sourceVersion: "確認要",
+      importedOn: "2026年7月7日",
       sourceKind: e.content
         ? "返戻対応マニュアル（介護給付費等請求）"
         : "介護給付費等 エラーコード一覧（返戻対応マニュアル付属）",
@@ -123,6 +129,8 @@ function buildShogai(): KokuhorenError[] {
       extraBlocks: [],
       detailed: !brief,
       sourceName: brief ? SRC_MHLW : SRC_HOKKAIDO_SHOGAI,
+      sourceVersion: brief ? "令和8年6月2日" : "令和5年7月",
+      importedOn: "2026年8月21日",
       sourceKind: brief
         ? e.source === "r9"
           ? "「警告」から「エラー（返戻）」へ移行するエラーコード一覧（令和9年1月審査対応）"
@@ -168,13 +176,17 @@ export function getRelatedErrors(e: KokuhorenError, limit = 8): KokuhorenError[]
     .slice(0, limit);
 }
 
+// 検索語に合わせて、タイトルと説明文では「障害福祉」と表記する。
+const SEARCH_LABEL: Record<ErrorService, string> = { kaigo: "介護", shogai: "障害福祉" };
+
 export function errorTitle(e: KokuhorenError): string {
-  return `${e.code}とは？国保連請求エラーの原因と確認方法｜${SERVICE_LABEL[e.service]}`;
+  const tail = e.detailed ? "請求の意味と対処" : "請求のエラーコード";
+  return `${e.code} エラー｜国保連 ${SEARCH_LABEL[e.service]}${tail}`;
 }
 
 export function errorDescription(e: KokuhorenError): string {
-  const svc = e.service === "shogai" ? "障害福祉サービス" : "介護給付費等";
+  const head = `国保連の${SEARCH_LABEL[e.service]}請求エラー${e.code}「${e.title}」。`;
   return e.detailed
-    ? `${svc}の国保連請求で表示される${e.code}（${e.title.slice(0, 40)}）について、主な原因、確認項目、対応方法、一次情報を整理しています。`
-    : `${svc}の国保連請求のエラーコード${e.code}（${e.title.slice(0, 50)}）の一覧情報と、関連エラー・一次情報への案内です。`;
+    ? `${head}公式資料の原因と対応方法、出典を掲載しています。`
+    : `${head}このサイトには原因・対応方法の解説を収録していません。出典と関連コードを掲載しています。`;
 }

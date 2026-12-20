@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = errorTitle(entry);
   const description = errorDescription(entry);
   return {
-    title: { absolute: `${title}｜wn-wiki` },
+    title: { absolute: title },
     description,
     // 原因・対応方法まで解説していない一覧のみのページは、検索結果に出さずリンクだけたどらせる
     // （noindexとcanonicalは併用しない）
@@ -98,36 +98,38 @@ export default async function KokuhorenErrorPage({ params }: Props) {
       <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 rounded-[2rem] border border-stone-200/70 bg-white/90 p-6 shadow-[0_24px_70px_rgba(55,43,24,0.08)] md:p-8">
         <Breadcrumbs items={crumbs} />
 
-        <header className="space-y-3">
-          <p className="text-sm font-semibold tracking-[0.12em] text-orange-800/80">
-            国保連請求エラー｜{SERVICE_LABEL[svc]}
+        <header className="space-y-4">
+          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
+            <span className="font-mono text-4xl md:text-5xl">{entry.code}</span> エラー
+            <span className="mt-2 block text-base font-semibold text-orange-800/80">
+              国保連請求エラー｜{SERVICE_LABEL[svc]}
+            </span>
+          </h1>
+          <p className="leading-8 text-stone-700">
+            {SERVICE_FULL_LABEL[svc]}の国保連請求で、エラーコード{entry.code}は次のメッセージで表示されます。
           </p>
-          <h1 className="font-mono text-4xl font-bold tracking-tight md:text-5xl">{entry.code}</h1>
+          <p className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 font-semibold leading-8">{entry.title}</p>
         </header>
 
-        <section className="space-y-3">
-          <h2 className={h2Class}>このエラーは何か</h2>
-          <p className="leading-8 text-stone-700">
-            {SERVICE_FULL_LABEL[svc]}の国保連請求で、エラーコード{entry.code}は「{entry.title}」と表示されるエラーです。
-          </p>
-        </section>
-
-        <FormMap pageKey={`${svc}/${entry.key}`} />
+        {/* 経験にもとづく注意書きは、公式の説明と区別できるように見出しを付ける */}
+        <div className="flex flex-col gap-3 empty:hidden [&:not(:empty)]:before:text-sm [&:not(:empty)]:before:font-semibold [&:not(:empty)]:before:text-stone-500 [&:not(:empty)]:before:content-['現場の確認ポイント（公式資料の説明とは別の補足）']">
+          <FormMap pageKey={`${svc}/${entry.key}`} />
+          <CheckNote pageKey={`${svc}/${entry.key}`} />
+        </div>
         <LedgerNote pageKey={`${svc}/${entry.key}`} />
-        <CheckNote pageKey={`${svc}/${entry.key}`} />
         <ClaimFormTable pageKey={`${svc}/${entry.key}`} />
         <TermNote pageKey={`${svc}/${entry.key}`} />
 
         {entry.cause ? (
           <section className="space-y-3">
-            <h2 className={h2Class}>主な原因</h2>
+            <h2 className={h2Class}>公式の説明（原因）</h2>
             <p className={bodyClass}>{entry.cause}</p>
           </section>
         ) : null}
 
         {entry.remedy ? (
           <section className="space-y-3">
-            <h2 className={h2Class}>まず確認すること・対応方法</h2>
+            <h2 className={h2Class}>対処（公式の対応方法）</h2>
             <p className={bodyClass}>{entry.remedy}</p>
           </section>
         ) : null}
@@ -145,24 +147,9 @@ export default async function KokuhorenErrorPage({ params }: Props) {
           </section>
         ) : null}
 
-        <section className="space-y-2 border-t border-stone-200 pt-6">
-          <h2 className={h2Class}>一次情報</h2>
-          <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2 text-sm leading-7 text-stone-700">
-            <dt className="font-semibold text-stone-900">情報源</dt>
-            <dd>{entry.sourceName}</dd>
-            <dt className="font-semibold text-stone-900">資料名</dt>
-            <dd>{entry.sourceKind}</dd>
-            <dt className="font-semibold text-stone-900">最終確認</dt>
-            <dd>{LAST_VERIFIED}</dd>
-          </dl>
-          <p className="text-sm leading-7 text-stone-600">
-            本ページは国保連・自治体等の公開情報を検索しやすく整理したものです。実際の請求処理や制度判断については、必ず国保連・自治体等の一次情報をご確認ください。
-          </p>
-        </section>
-
         {related.length > 0 ? (
           <section className="space-y-3">
-            <h2 className={h2Class}>関連エラー</h2>
+            <h2 className={h2Class}>関連コード</h2>
             <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
               {related.map((o) => (
                 <li key={o.key}>
@@ -175,6 +162,25 @@ export default async function KokuhorenErrorPage({ params }: Props) {
             </ul>
           </section>
         ) : null}
+
+        <section className="space-y-2 border-t border-stone-200 pt-6">
+          <h2 className={h2Class}>出典</h2>
+          <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2 text-sm leading-7 text-stone-700">
+            <dt className="font-semibold text-stone-900">情報源</dt>
+            <dd>{entry.sourceName}</dd>
+            <dt className="font-semibold text-stone-900">資料名</dt>
+            <dd>{entry.sourceKind}</dd>
+            <dt className="font-semibold text-stone-900">版</dt>
+            <dd>{entry.sourceVersion}</dd>
+            <dt className="font-semibold text-stone-900">取込日</dt>
+            <dd>{entry.importedOn}</dd>
+            <dt className="font-semibold text-stone-900">最終確認日</dt>
+            <dd>{LAST_VERIFIED}</dd>
+          </dl>
+          <p className="text-sm leading-7 text-stone-600">
+            本ページは国保連・自治体等の公開情報を検索しやすく整理したものです。実際の請求処理や制度判断については、必ず国保連・自治体等の一次情報をご確認ください。
+          </p>
+        </section>
 
         <nav className="flex flex-wrap gap-x-6 gap-y-2 border-t border-stone-200 pt-6 text-sm font-medium">
           <Link href={HUB_PATH} className="underline underline-offset-4 hover:text-amber-900">
