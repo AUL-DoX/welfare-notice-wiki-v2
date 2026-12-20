@@ -167,6 +167,22 @@ export function servicePath(service: ErrorService): string {
   return `${HUB_PATH}/${service}`;
 }
 
+/** 一覧で使う、頭2文字ごとのまとまり。 */
+export function codeGroups(errors: KokuhorenError[]): { prefix: string; items: KokuhorenError[] }[] {
+  const map = new Map<string, KokuhorenError[]>();
+  for (const e of errors) {
+    const prefix = e.code.slice(0, 2);
+    map.set(prefix, [...(map.get(prefix) ?? []), e]);
+  }
+  return [...map]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([prefix, items]) => ({ prefix, items: items.sort((a, b) => a.code.localeCompare(b.code)) }));
+}
+
+export function groupAnchor(service: ErrorService, prefix: string): string {
+  return `${service}-${prefix}`;
+}
+
 /** 同じサービスで、コードの先頭2文字が共通する別のエラー（解説付きを優先）。 */
 export function getRelatedErrors(e: KokuhorenError, limit = 8): KokuhorenError[] {
   const prefix = e.code.slice(0, 2);

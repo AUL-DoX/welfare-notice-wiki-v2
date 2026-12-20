@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { CodeLegend, ErrorCodeIndex } from "@/components/error-code-index";
 import { KokuhorenSearch, type SearchItem } from "@/components/kokuhoren-search";
 import {
   BASE_URL,
   HUB_PATH,
   LAST_VERIFIED,
+  SERVICE_LABEL,
   SERVICE_FULL_LABEL,
   getErrors,
   servicePath,
   type ErrorService,
 } from "@/lib/kokuhoren-errors";
 
-const TITLE = "介護・障がい福祉の国保連請求エラー検索｜返戻・仮審査の原因と確認方法";
+const TITLE = "国保連 請求エラーコード一覧（介護・障害福祉）";
 const DESCRIPTION =
   "介護・障がい福祉の国保連請求で返戻や仮審査エラーが出たとき、エラーコードから原因・確認箇所・対応方法・一次情報までたどれる実務リファレンス。国保連・自治体等の公開情報を検索しやすく整理しています。";
 
@@ -96,11 +98,27 @@ export default async function KokuhorenErrorHubPage({ searchParams }: Props) {
         />
 
         <header className="space-y-3">
-          <h1 className="text-2xl font-semibold leading-snug md:text-3xl">介護・障がい福祉の国保連請求エラー検索</h1>
+          <h1 className="text-2xl font-semibold leading-snug md:text-3xl">国保連 請求エラーコード一覧（介護・障害福祉）</h1>
           <p className="leading-8 text-stone-700">
             介護・障がい福祉の国保連請求で返戻や仮審査エラーが出た場合、エラーコードから原因、確認箇所、対応方法、一次情報を確認できます。wn-wikiでは、国保連や自治体等が公開している情報をもとに、現場で検索しやすい形に整理しています。
           </p>
         </header>
+
+        <aside className="rounded-xl border border-stone-200 bg-white/90 p-4 text-sm leading-7 text-stone-700">
+          <p className="font-semibold text-stone-900">反映している公式資料（最終確認：{LAST_VERIFIED}）</p>
+          <ul className="list-disc pl-5">
+            <li>厚生労働省：新規エラーコード（令和8年7月審査対応）、「警告」から「エラー」へ移行するコード（令和9年1月審査対応）</li>
+            <li>北海道国保連：障害者総合支援請求情報エラーメッセージ一覧（令和5年7月）</li>
+            <li>北海道国保連：介護の返戻対応マニュアル・エラーコード一覧（版は確認要）</li>
+          </ul>
+          <p>
+            原因・対応方法の解説がないコードは
+            <Link href={`${HUB_PATH}/mikaisetsu`} className={linkClass}>
+              解説未収録の一覧
+            </Link>
+            で確認できます。
+          </p>
+        </aside>
 
         <section
           aria-label="エラーコード検索"
@@ -138,6 +156,19 @@ export default async function KokuhorenErrorHubPage({ searchParams }: Props) {
             </Link>
             もご利用ください。
           </p>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-xl font-semibold md:text-2xl">コード一覧</h2>
+          <CodeLegend />
+          {(["kaigo", "shogai"] as ErrorService[]).map((s) => (
+            <div key={s} className="space-y-4">
+              <h2 className="border-b border-stone-300 pb-1 text-lg font-semibold">
+                {SERVICE_LABEL[s]}（{counts[s]}件）
+              </h2>
+              <ErrorCodeIndex service={s} errors={getErrors(s)} />
+            </div>
+          ))}
         </section>
 
         <section className="space-y-4">

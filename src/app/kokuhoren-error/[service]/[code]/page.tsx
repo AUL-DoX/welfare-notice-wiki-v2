@@ -20,6 +20,7 @@ import {
   getError,
   getErrors,
   getRelatedErrors,
+  groupAnchor,
   isErrorService,
   servicePath,
   type ErrorService,
@@ -97,6 +98,12 @@ export default async function KokuhorenErrorPage({ params }: Props) {
       />
       <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 rounded-[2rem] border border-stone-200/70 bg-white/90 p-6 shadow-[0_24px_70px_rgba(55,43,24,0.08)] md:p-8">
         <Breadcrumbs items={crumbs} />
+        <Link
+          href={`${HUB_PATH}#${groupAnchor(svc, entry.code.slice(0, 2))}`}
+          className="-mt-4 self-start text-sm font-medium underline underline-offset-4 hover:text-amber-900"
+        >
+          {entry.code.slice(0, 2)} で始まるコードの一覧へ
+        </Link>
 
         <header className="space-y-4">
           <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
