@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { getDocumentFileBuffer } from "@/lib/documents";
 
+// 資料ファイルは検索結果に出さず、解説のある /docs のページを入口にする。
+// robots.txt で止めるとこの指定が読まれないため、応答ヘッダーで伝える。
+const NOINDEX = { "X-Robots-Tag": "noindex" };
+
 type RouteProps = {
   params: Promise<{
     slug: string;
@@ -18,13 +22,14 @@ export async function GET(_request: Request, { params }: RouteProps) {
   // ウェブページの文字を写し取った資料（.md）は、表や添付ファイルが欠けるので、公式ページを直接開く
   if (file.sourceType === "md") {
     const sourceUrl = file.buffer.toString("utf8", 0, 2000).match(/^元URL:[ \t]*(https?:\/\/\S+)/m)?.[1];
-    if (sourceUrl) return NextResponse.redirect(sourceUrl, 307);
+    if (sourceUrl) return NextResponse.redirect(sourceUrl, { status: 307, headers: NOINDEX });
   }
 
   const contentType = getContentType(file.sourceType);
 
   return new NextResponse(file.buffer, {
     headers: {
+      ...NOINDEX,
       "Content-Type": contentType,
       "Content-Disposition": `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
     },

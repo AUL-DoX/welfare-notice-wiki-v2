@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // 資料ファイルは noindex の指定を読ませるため、検索エンジンに読み取りを許可する
+        allow: ["/", "/api/files/"],
         disallow: ["/api/", "/admin/"],
       },
       // 主要なLLM/AI検索クローラーを明示的に許可
@@ -48,7 +49,8 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "Bingbot",
-        allow: "/",
+        // 資料ファイルは noindex の指定を読ませるため、検索エンジンに読み取りを許可する
+        allow: ["/", "/api/files/"],
         disallow: ["/api/", "/admin/"],
       },
     ],
