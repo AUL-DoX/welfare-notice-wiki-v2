@@ -127,16 +127,22 @@ export default async function KokuhorenErrorPage({ params }: Props) {
         <ClaimFormTable pageKey={`${svc}/${entry.key}`} />
         <TermNote pageKey={`${svc}/${entry.key}`} />
 
+        {entry.cause || entry.remedy ? (
+          <p className="text-sm leading-7 text-stone-600">
+            以下の原因と対処は、公式資料をもとに整理したもので、原文そのままではありません。語句を省いている箇所があります。正確な内容は公式資料でご確認ください。
+          </p>
+        ) : null}
+
         {entry.cause ? (
           <section className="space-y-3">
-            <h2 className={h2Class}>公式の説明（原因）</h2>
+            <h2 className={h2Class}>原因（公式資料をもとに整理）</h2>
             <p className={bodyClass}>{entry.cause}</p>
           </section>
         ) : null}
 
         {entry.remedy ? (
           <section className="space-y-3">
-            <h2 className={h2Class}>対処（公式の対応方法）</h2>
+            <h2 className={h2Class}>対処（公式資料をもとに整理）</h2>
             <p className={bodyClass}>{entry.remedy}</p>
           </section>
         ) : null}
