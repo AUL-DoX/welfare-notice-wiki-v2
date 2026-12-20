@@ -7,8 +7,8 @@ const NAV_ITEMS = [
   { href: "/", label: "トップページ" },
   { href: "/updates", label: "更新情報" },
   { href: "/kokuhoren-error", label: "国保連請求エラー検索" },
-  { href: "/henrei-search", label: "返戻対応マニュアル検索" },
-  { href: "/shogai-error-search", label: "障がい福祉エラーコード検索" },
+  { href: "/henrei-search", label: "介護保険請求エラーコード検索" },
+  { href: "/shogai-error-search", label: "障がい福祉請求エラーコード検索" },
   { href: "/forms/sapporo", label: "様式一覧（札幌市）" },
 ];
 

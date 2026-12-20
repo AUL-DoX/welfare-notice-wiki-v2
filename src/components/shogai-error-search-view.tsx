@@ -66,7 +66,7 @@ export function ShogaiErrorSearchView() {
         <div className="aulssw-header">
           <div className="aulssw-headwrap">
             <div className="aulssw-eyebrow">障害福祉サービス費等 請求エラー対応</div>
-            <h1 className="aulssw-title">障がい福祉エラーコード検索</h1>
+            <h1 className="aulssw-title">障がい福祉請求エラーコード検索</h1>
             <form
               className="aulssw-searchbar"
               role="search"

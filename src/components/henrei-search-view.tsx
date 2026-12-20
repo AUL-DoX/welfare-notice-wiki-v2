@@ -64,7 +64,7 @@ export function HenreiSearchView() {
         <div className="aulrtm-header">
           <div className="aulrtm-headwrap">
             <div className="aulrtm-eyebrow">介護給付費等 請求返戻対応</div>
-            <h1 className="aulrtm-title">返戻対応マニュアル検索</h1>
+            <h1 className="aulrtm-title">介護保険請求エラーコード検索</h1>
             <form
               className="aulrtm-searchbar"
               role="search"
