@@ -54,7 +54,7 @@ for ws in wb:
             hit = [n for n in names if re.match(re.escape(key) + r"(?!\d)", norm(n))]
             sheet = hit[0] if hit else ""
         rows.append({"no": no, "title": title, "oldSha": old[0], "oldJi": old[1],
-                     "slug": doc["slug"], "sheet": sheet, "note": note})
+                     "slug": doc["slug"], "app": "Word" if doc["fileName"].endswith(".docx") else "Excel", "sheet": sheet, "note": note})
 json.dump(rows, open("src/data/sapporo-besshi.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(rows), "rows;", sum(bool(r["sheet"]) for r in rows), "with sheet")
 for r in rows:
