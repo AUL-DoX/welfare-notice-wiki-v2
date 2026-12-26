@@ -9,6 +9,7 @@ import { DOCUMENT_CATEGORY_LABELS } from "@/lib/document-categories";
 import { CategorySelector } from "@/components/category-selector";
 import { DocumentDetailClient } from "@/components/document-detail-client";
 import { SourceFileLink } from "@/components/source-file-link";
+import { SapporoBesshiTable } from "@/components/sapporo-besshi-table";
 
 export const dynamic = "force-dynamic";
 
@@ -117,6 +118,8 @@ export default async function DocumentDetail({ params, searchParams }: DetailPro
             </DetailBlock>
           </aside>
         </section>
+
+        {doc.slug === "別紙一覧表" ? <SapporoBesshiTable /> : null}
 
         <DocumentDetailClient doc={doc} isAdmin={isAdmin} />
       </div>
