@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Ann4FormTable } from "@/components/ann4-form-table";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -146,6 +147,8 @@ export default async function KokuhorenErrorPage({ params }: Props) {
             <p className={bodyClass}>{entry.remedy}</p>
           </section>
         ) : null}
+
+        {svc === "kaigo" && entry.key === "ANN4" ? <Ann4FormTable /> : null}
 
         {entry.extraBlocks.map((b) => (
           <section key={b.label} className="space-y-3">

@@ -70,6 +70,26 @@ export function tidyText(text: string): string {
   return out.join("\n");
 }
 
+// 末尾に紙面の2段組の表があるコード。表はページ側で表として描くため、本文からは外す。
+const LAYOUT_TABLE = /\n\s*様式第２\s{5,}様式第２の２[\s\S]*$/;
+
+/**
+ * 原本が複数ページにわたるコードの本文を整える（文言は変えない）。
+ * 紙面の幅で折り返された行をつなぐ。句点や閉じかっこで終わる行、短い行、項目の先頭の行はつながない。
+ */
+function unwrapPageText(text: string): string {
+  const out: string[] = [];
+  let joinable = false;
+  for (const raw of text.replace(LAYOUT_TABLE, "").split("\n")) {
+    const line = raw.trim();
+    if (!line || /^[－\-—]{5,}$/.test(line)) continue;
+    if (joinable && !ITEM_START.test(line) && !/^(?:《|例)/.test(line)) out[out.length - 1] += line;
+    else out.push(line);
+    joinable = line.length >= 30 && !/[。）」》]$/.test(line);
+  }
+  return out.join("\n");
+}
+
 const CODE_PATTERN = /^[A-Z0-9]{2,8}$/;
 
 const SRC_HOKKAIDO_KAIGO = "北海道国民健康保険団体連合会";
@@ -87,11 +107,19 @@ function buildKaigo(): KokuhorenError[] {
     const extraBlocks: { label: string; text: string }[] = [];
     if (e.content) {
       const blocks: ContentBlock[] = parseContent(e.content);
+      // 原本が複数ページのコードは同じ見出しが何度も出るので、見出しごとにすべてつなげる。
+      const sections = new Map<string, string[]>();
       for (const b of blocks) {
         if (b.type !== "section") continue;
-        if (b.label === "原因") cause = tidyText(b.text);
-        else if (b.label === "対応方法") remedy = tidyText(b.text);
-        else extraBlocks.push({ label: b.label, text: tidyText(b.text) });
+        sections.set(b.label, [...(sections.get(b.label) ?? []), b.text]);
+      }
+      const multiPage = blocks.some((b) => b.type === "continuation");
+      const format = multiPage ? unwrapPageText : tidyText;
+      for (const [label, texts] of sections) {
+        const text = format(texts.join("\n"));
+        if (label === "原因") cause = text;
+        else if (label === "対応方法") remedy = text;
+        else extraBlocks.push({ label, text });
       }
     }
     result.push({
