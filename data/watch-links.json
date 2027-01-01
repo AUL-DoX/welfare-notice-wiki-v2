@@ -1,6 +1,46 @@
 {
   "items": [
     {
+      "source": "札幌市 福祉・介護",
+      "title": "不育症治療費助成事業（1月1日）",
+      "url": "https://www.city.sapporo.jp/s065/126792.html",
+      "id": "93dfefb8e69473ac",
+      "collectedAt": "2027-01-01T15:00:00.000Z",
+      "promotedSlug": "不育症治療費助成事業-1月1日"
+    },
+    {
+      "source": "札幌市 福祉・介護",
+      "title": "令和8年度各種通知（医務）（12月28日）",
+      "url": "https://www.city.sapporo.jp/s053/213765.html",
+      "id": "1a4df3b442f5a885",
+      "collectedAt": "2027-01-01T15:00:00.000Z",
+      "promotedSlug": "令和8年度各種通知-医務-12月28日"
+    },
+    {
+      "source": "札幌市 福祉・介護",
+      "title": "ウェルネス（健康）コラムを更新しました。（12月28日）",
+      "url": "https://www.city.sapporo.jp/s041/190071.html",
+      "id": "5a691758fdabd254",
+      "collectedAt": "2027-01-01T15:00:00.000Z",
+      "promotedSlug": "ウェルネス-健康-コラムを更新しました-12月28日"
+    },
+    {
+      "source": "厚生労働省 介護保険最新情報（通知）",
+      "title": "介護保険最新情報vol.1567（第10期計画期間に向けた第１号保険料に関する検討について（見直し内容及び諸係数））［455KB］",
+      "url": "https://www.mhlw.go.jp/content/001787076.pdf",
+      "id": "b1c6f28441b5db7e",
+      "collectedAt": "2027-01-01T15:00:00.000Z",
+      "promotedSlug": "介護保険最新情報vol-1567-第10期計画期間に向けた第1号保険料に関する検討について-見直し内容及び諸係数-455kb"
+    },
+    {
+      "source": "厚生労働省 介護保険最新情報（通知）",
+      "title": "介護保険最新情報vol.1566（令和９年４月貸与分から適用予定の福祉用具の貸与価格の上限及び全国平均貸与価格の公表について）［200KB］",
+      "url": "https://www.mhlw.go.jp/content/001786776.pdf",
+      "id": "aa7a19e51a09c2fb",
+      "collectedAt": "2027-01-01T15:00:00.000Z",
+      "promotedSlug": "介護保険最新情報vol-1566-令和9年4月貸与分から適用予定の福祉用具の貸与価格の上限及び全国平均貸与価格の公表について"
+    },
+    {
       "source": "WAM NET",
       "title": "2026年12月25日　≪福祉医療機構から≫病院経営動向調査(2026年12月)の結果について",
       "url": "https://www.wam.go.jp/hp/wp-content/uploads/pr2637.pdf",
